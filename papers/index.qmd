@@ -14,6 +14,14 @@ The Paper Notes library contains one file per article. Each file is named after 
 
 A triage note can later be expanded into a deep analysis in the same file.
 
-## Paper notes
+## Core papers
 
-*No paper notes yet.*
+Papers that form the foundation of the research project. These are read as deep analyses and are referenced from multiple parts of the book. A paper is listed here because of the role it plays in the project, not because of its journal or citation count.
+
+| Paper | Topic | Why it is foundational |
+|---|---|---|
+| @sec-paper-hellweg2024 — [@hellweg2024] | AspSnFR, an aspartate biosensor | Complete, validated pipeline for engineering a genetically encoded fluorescent biosensor by deep mutational scanning, mammalian cell-surface display, FACS and NGS. |
+
+## All paper notes
+
+- @sec-paper-hellweg2024 — AspSnFR [@hellweg2024] · deep analysis

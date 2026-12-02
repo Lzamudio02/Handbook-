@@ -1,0 +1,344 @@
+# AspSnFR: an aspartate biosensor from mammalian-display DMS {#sec-paper-hellweg2024}
+
+**Reference:** [@hellweg2024] · DOI [10.1016/j.chembiol.2024.05.002](https://doi.org/10.1016/j.chembiol.2024.05.002) · open access (CC BY 4.0)
+
+**Status:** deep analysis · **Core paper** · **Date:** 2026-12-02
+
+::: {.callout-note}
+## Claim tags
+**[EVIDENCE]** measured result · **[INTERPRETATION]** the authors' conclusion · **[HYPOTHESIS]** untested proposal · **[MY-INFERENCE]** my own reasoning · **[UNVERIFIED]** not yet checked. See @sec-conventions.
+:::
+
+## Summary
+
+The authors engineer **AspSnFR**, a single-fluorescent-protein, intensiometric biosensor for intracellular L-aspartate. The starting point is an existing *glutamate* sensor (SF-iGluSnFR-S72A), built on the *E. coli* periplasmic aspartate/glutamate binding protein **gltI** fused to a circularly permuted superfolder GFP. The engineering problem is twofold: the parent binds aspartate far too tightly (K~0.5~ = 11 µM, versus a cytosolic aspartate range of 0.1–10 mM), and it must stay blind to glutamate, which is present in the cytosol at ~20 mM. The solution combines a **deep mutational scan (DMS) displayed on the surface of mammalian cells**, sorted by **FACS** with alternating positive (aspartate) and negative (glutamate) selections, and read out by **next-generation sequencing**. The final sensor carries six mutations, responds with a 1,000% fluorescence increase at K~0.5~ = 0.9 mM, and is 52-fold selective over glutamate. It is then applied to amino-acid transport, a 607-condition pharmacological screen, and real-time detection of Ca^2+^-stimulated aspartate export from mitochondria via SLC25A12.
+
+## Why this paper matters as a methodological template
+
+**[MY-INFERENCE]** The scientific result (an aspartate sensor) and the *method* (how to get one) are separable, and the method is the transferable part. Three choices make this a template rather than a one-off:
+
+1. **Screening in the final cellular context, not in *E. coli*.** Sensor properties that matter (folding, stability, competing metabolites, pH, crowding) are environment-dependent. The paper contains a direct demonstration of this: a variant that worked on the cell surface was completely non-functional in the cytosol (see @sec-paper-hellweg2024-s72a-t92d below).
+2. **Pooled display with one variant per cell.** This converts a protein-engineering problem into a cell-sorting problem, so library size is limited by cells sortable, not by wells pipetted.
+3. **Explicit negative selection.** Selectivity is engineered directly rather than hoped for, by alternating rounds that enrich for response to aspartate and deplete response to glutamate.
+
+## Background: the physical problem being solved
+
+### What the sensor is made of
+
+**[EVIDENCE]** The scaffold is a fusion of three parts [@hellweg2024, Fig. 1B]:
+
+| Part | Role |
+|---|---|
+| **gltI** | A bacterial *periplasmic binding protein* (PBP) for aspartate/glutamate. PBPs have a "venus-flytrap" architecture: two lobes hinged around a ligand site, which close upon binding. |
+| **cp-sfGFP** | A *circularly permuted* superfolder GFP inserted into the hinge region. Circular permutation means the natural N- and C-termini are joined by a linker and new termini are created elsewhere, here next to the chromophore, so that mechanical strain from the binding domain is transmitted to the chromophore's environment. |
+| **mScarlet-I** | A red fluorescent protein that does **not** respond to aspartate. It serves as an internal reference. |
+
+**[MY-INFERENCE]** The mScarlet-I is the single most important design element for quantification, and it is worth stating in physical terms. The measured green intensity is
+
+$$
+I_{\text{GFP}} = \Phi_{\text{GFP}} \, \varepsilon_{\text{GFP}} \, I_0 \, \ell \, C \, \eta ,
+$$ {#eq-aspsnfr-intensity}
+
+where $\Phi$ is quantum yield (dimensionless), $\varepsilon$ the molar extinction coefficient (M^-1^ cm^-1^), $I_0$ the excitation intensity (W m^-2^), $\ell$ the optical path (m), $C$ the sensor concentration (M) and $\eta$ a collection efficiency (dimensionless). Of these, only $\Phi\varepsilon$ changes on aspartate binding; $C$, $I_0$, $\ell$ and $\eta$ vary uncontrollably between cells and fields of view. Dividing by the red channel,
+
+$$
+R = \frac{I_{\text{GFP}}}{I_{\text{mScarlet}}} = \frac{\Phi_{\text{GFP}}\varepsilon_{\text{GFP}}}{\Phi_{\text{mSc}}\varepsilon_{\text{mSc}}}\cdot\frac{\eta_{\text{GFP}}}{\eta_{\text{mSc}}},
+$$ {#eq-aspsnfr-ratio}
+
+cancels $C$, $I_0$ and $\ell$ exactly, because both fluorophores sit on the same polypeptide at 1:1 stoichiometry. This is what makes the readout **ratiometric** and therefore comparable across cells, and it is why the authors can later convert the ratio into an absolute concentration. The cancellation is exact only if the two proteins are expressed and matured in a fixed ratio — which the fusion guarantees for expression, but *not* for chromophore maturation. **[UNVERIFIED]** Whether incomplete or differential chromophore maturation shifts the ratio is not addressed in the paper.
+
+### The affinity requirement, from first principles
+
+For 1:1 binding $P + L \rightleftharpoons PL$, the occupied fraction is
+
+$$
+\theta = \frac{[L]}{K_d + [L]},
+$$ {#eq-aspsnfr-langmuir}
+
+with $[L]$ the free ligand concentration (M) and $K_d$ the dissociation constant (M). The fluorescence response is proportional to $\theta$ for a two-state sensor, so the *sensitivity* is
+
+$$
+\frac{d\theta}{d\ln [L]} = \theta(1-\theta),
+$$ {#eq-aspsnfr-sensitivity}
+
+which is maximal at $\theta = 1/2$, i.e. at $[L] = K_d$, and falls off on both sides. **[MY-INFERENCE]** This is the entire engineering rationale in one line: a sensor is only useful where $K_d$ matches the analyte concentration. With $K_{0.5} = 11$ µM and a cytosolic aspartate range of 0.1–10 mM, the parent sensor sits at $\theta > 0.9$ everywhere in the physiological range — permanently saturated, hence blind. The goal was therefore to **weaken** binding by roughly two orders of magnitude, which is an unusual direction for protein engineering and, as the paper shows, not simply a matter of breaking contacts, because selectivity and dynamic range must survive the change.
+
+::: {.callout-tip}
+## Note on $K_{0.5}$ versus $K_d$
+The paper reports $K_{0.5}$, the ligand concentration giving half-maximal *fluorescence*, not $K_d$, the thermodynamic constant for *binding*. They coincide only if fluorescence is strictly proportional to occupancy. The authors are careful to write "apparent affinity". **[MY-INFERENCE]** Treating $K_{0.5}$ as $K_d$ would be a conceptual error if the conformational change and the binding event are not tightly coupled.
+:::
+
+## Engineering lineage (Figure 1)
+
+### Step 1 — manual saturation mutagenesis {#sec-paper-hellweg2024-s72a-t92d}
+
+**[EVIDENCE]** Purified SF-iGluSnFR-S72A binds aspartate with K~0.5~ = 11 µM, glutamate with K~0.5~ = 0.38 mM and asparagine with K~0.5~ = 4.4 mM [@hellweg2024, Fig. S1A]. Saturation mutagenesis was performed individually at four gltI residues (E25, S72, T92, V184), chosen because earlier work implicated them in affinity or selectivity. Variants were displayed on the surface of HeLa cells and screened one by one by widefield microscopy. **SF-iGluSnFR-S72A T92D** emerged with ~1 mM apparent affinity, ~400% dynamic range and no detectable glutamate response up to 100 mM [@hellweg2024, Figs. S1C, S1D].
+
+**[EVIDENCE]** When the same T92D variant was expressed as a *soluble cytosolic* protein in HEK293-JI cells, no fluorescence increase on aspartate could be detected at all. The parent SF-iGluSnFR-S72A did respond under identical conditions, ruling out a generic expression problem [@hellweg2024, Figs. S1E, S1F].
+
+**[INTERPRETATION]** The authors read this as a stability problem specific to T92D in the cytosolic environment, and respond by searching for *stabilising* mutations elsewhere rather than abandoning T92D [@hellweg2024].
+
+**[MY-INFERENCE]** This is the pivotal result of the paper for library design, and it is easy to overlook because it sits in the supplement. It establishes that **the screening compartment is part of the phenotype**. The surface-display assay and the cytosolic assay disagreed completely for this variant. Two readings are compatible with the data: the protein misfolds or is degraded in the cytosol, or it folds but the allosteric coupling is lost there. **[UNVERIFIED]** The paper does not distinguish these — no cytosolic expression level (e.g. mScarlet-I intensity for T92D specifically) or thermal stability measurement is reported for T92D. Distinguishing them matters, because only the first is a "stability" problem in the usual sense.
+
+### Step 2 — deep mutational scan, round 1
+
+**[EVIDENCE]** A DMS library was designed over the 247-residue large fragment of the gltI binding domain, changing each position to a non-wild-type codon and **excluding cysteines**. The paper states the library size as **4,448 single mutants** [@hellweg2024, Fig. 1B inset; Table S1; STAR Methods "Plasmids and cloning"].
+
+::: {.callout-warning}
+## Arithmetic discrepancy
+**[MY-INFERENCE]** The methods give the construction as $247 \times 18 = 4{,}448$. But $247 \times 18 = 4{,}446$, not 4,448 — the stated product is larger by 2. The factor 18 is itself consistent with the design: of 20 amino acids, one is wild type and one is cysteine (excluded), leaving 18 substitutions per position. So either the multiplication is a typographical slip, or the actual library contains two additional members (for example controls, or a position handled differently). **[UNVERIFIED]** Table S1 reports the measured variant distribution and would settle this. The discrepancy is numerically trivial, but library size enters coverage calculations directly, so it should be resolved before this number is reused.
+:::
+
+**[EVIDENCE]** The library was displayed on HEK293-JI cells using the **R4 integrase system**, which inserts a single transgene copy at a defined genomic site, ensuring **one variant per cell**. Four rounds of FACS enrichment were performed, collecting the best 5–15% of cells per round, with positive selection on aspartate and a negative selection round on glutamate. Populations were sequenced by Illumina after each round [@hellweg2024, Figs. 1B, S2A, S2B].
+
+**[EVIDENCE]** After round 4, two variants dominated: **G111T at 32%** and **Q234R at 31%** variant frequency (variant reads / all reads), followed by N93R at 9% and Y211W at 5% [@hellweg2024].
+
+**[EVIDENCE]** Validated individually in HEK293-JI cells, G111T, Q234R and Y211W each improved performance, restoring K~0.5~ to 9–23 µM and dynamic range to 50–160% in cleared lysate. Combining all three gave the triple mutant G111T Y211W Q234R with **K~0.5~ = 25 µM and 310% dynamic range** [@hellweg2024, Figs. S2C–S2H].
+
+**[INTERPRETATION]** The authors describe the combination as **synergistic** for dynamic range [@hellweg2024].
+
+**[MY-INFERENCE]** Two observations about the selection deserve attention.
+
+- **The selection worked against the stated affinity goal.** The explicit engineering target was to *lower* affinity into the 0.1–10 mM range. Yet the enriched single mutants have K~0.5~ = 9–23 µM and the triple mutant K~0.5~ = 25 µM — all roughly 40–100× *tighter* than the target. The FACS gate selected on fluorescence ratio in the presence of a saturating aspartate concentration (33.3 mM nominal, per STAR Methods), which rewards **brightness and dynamic range**, not weak binding. Affinity was then brought back into range only by the combination with the pre-existing T92D. So the DMS did not optimise the quantity the authors said they wanted to optimise; it optimised the quantity the gate actually measured. This is a general and transferable lesson about screen design: **the selection pressure is defined by the assay conditions, not by the stated objective.**
+- **Y211W was not a top hit.** At 5% frequency it ranked below N93R (9%), and the authors state they carried it forward because it lies at the back of the binding pocket and they *hypothesised* it would tighten binding of the aspartate ammonium group — **[HYPOTHESIS]**, labelled as such by the authors. N93R, the more enriched variant, was apparently not pursued; **[UNVERIFIED]** no reason is given. This is rational selection overriding the screen's own ranking, and it happened to pay off, but it means the reported lineage is not a pure product of the unbiased screen.
+
+### Step 3 — deep mutational scan, round 2
+
+**[EVIDENCE]** The same DMS library was re-enriched with increased stringency (**top 1%** of cells) over only two rounds of positive selection, yielding the additional mutations **K192R** and **Y42F**. The final sensor carries six mutations relative to SF-iGluSnFR-S72A: **Y42F, T92D, G111T, K192R, Y211W, Q234R** [@hellweg2024, Fig. 1C].
+
+**[EVIDENCE]** Expressed in HEK293-JI cytosol and titrated in cleared lysate, this mutant gave a **640% change in fluorescence ratio at K~0.5~ = 1.4 mM**, with no response to glutamate up to 95 mM. It was named AspSnFR [@hellweg2024, Figs. S2I, S2J].
+
+**[MY-INFERENCE]** Re-screening the *same* library at higher stringency after fixing the first-round winners is an efficient move: the fitness landscape has changed because the background changed, so positions that were neutral or deleterious in the old background can now be beneficial. This is epistasis exploited deliberately, and it required no new library synthesis — relevant to any library-design budget.
+
+## In vitro characterisation (Figure 2)
+
+### Performance of purified protein
+
+**[EVIDENCE]** Purified AspSnFR responds to aspartate with a **1,000% fluorescence increase** and **K~0.5~ = 0.9 mM (95% CI 0.74–1.2 mM)**. Selectivity is **52-fold over glutamate** and **35-fold over asparagine** [@hellweg2024, Fig. 2C]. The underlying fitted values are:
+
+| Ligand | K~0.5~ | 95% CI |
+|---|---|---|
+| L-aspartate | 0.9 mM | 0.74–1.2 mM |
+| L-asparagine | 32 mM | 0.02–0.27 M |
+| L-glutamate | 47 mM | 36–76 mM |
+
+**[MY-INFERENCE]** The asparagine confidence interval spans 20–270 mM, more than a factor of 13, because the titration never reaches saturation within the accessible concentration range — one cannot fit a $K_{0.5}$ reliably from the foot of a binding curve. The quoted "35-fold selectivity" is therefore a point estimate with a very soft lower bound; using the CI, selectivity over asparagine could be as low as ~22-fold. The glutamate figure (CI 36–76 mM) is better constrained. This does not undermine the conclusion, but the two selectivity numbers are not equally solid and should not be quoted side by side without their intervals.
+
+### Spectroscopic parameters
+
+**[EVIDENCE]** [@hellweg2024, Fig. 2D]:
+
+| | L-asp | Ex~max~ (nm) | Em~max~ (nm) | ε (10³ M^-1^ cm^-1^) | QY | Brightness |
+|---|---|---|---|---|---|---|
+| sfGFP | + | 490 | 512 | 64 ± 0.4 | 0.63 ± 0.01 | 40 |
+| sfGFP | − | 490 | 512 | 6.1 ± 0.5 | 0.59 ± 0.02 | 3.6 |
+| mScarlet-I | +/− | 570 | 594 | 97 / 100 | n.d. | n.d. |
+
+**[MY-INFERENCE]** This table identifies the **physical mechanism of the response**, and it is the most quantitatively informative panel in the paper. Brightness is defined as $\varepsilon \times \Phi$ (scaled). Between the apo and bound states:
+
+- the quantum yield changes by only 0.59 → 0.63, a factor of **1.07**;
+- the extinction coefficient changes 6.1 → 64 × 10³ M^-1^ cm^-1^, a factor of **10.5**.
+
+So essentially the entire ~11-fold brightness change is **absorption**, not emission. In GFP-type chromophores this is the signature of a shift in the protonation equilibrium: the neutral (protonated) phenol absorbs near 400 nm and the anionic (deprotonated) phenolate near 490 nm. Exciting at 490 nm therefore reports the *anionic fraction*. If the chromophore pK~a~ shifts by $\Delta \mathrm{p}K_a$ at fixed pH, the anionic fraction follows Henderson–Hasselbalch,
+
+$$
+f_{\text{anion}} = \frac{1}{1 + 10^{\,\mathrm{p}K_a - \mathrm{pH}}} .
+$$ {#eq-aspsnfr-hh}
+
+A 10.5-fold change in $f_{\text{anion}}$ at pH 7.4 is consistent with a pK~a~ shift of roughly one unit. This is exactly the mechanism the authors invoke structurally in the Discussion (N497 repositioning near the chromophore hydroxyl altering its local pK~a~), and it is **independently supported by the ε/QY split in this table** — a connection the paper does not make explicitly. **[MY-INFERENCE]**
+
+### pH and temperature
+
+**[EVIDENCE]** AspSnFR is insensitive to pH between 7 and 9 but sensitive below, with pK~a~ ≈ 6 in the aspartate-bound state [@hellweg2024, Fig. 2E]. Its dynamic range is **negatively affected by temperatures above 30 °C** [@hellweg2024, Fig. S3F]; all subsequent cell experiments were therefore performed at 30 °C (microscopy) or room temperature (flow cytometry).
+
+**[INTERPRETATION]** The authors attribute the temperature sensitivity to the DMS enrichments having been performed by FACS at room temperature [@hellweg2024].
+
+**[MY-INFERENCE]** This is the clearest example in the paper of **the screen selecting exactly what it measured**. Because sorting was done at ~22 °C, nothing in the selection rewarded performance at 37 °C, and the sensor duly fails to deliver full dynamic range there. It is a selection artefact, not bad luck, and it is predictable in advance. The authors acknowledge it as the sensor's primary limitation and it is the one property the competing sensor jAspSnFR3 improves on. The transferable rule: **every environmental variable held fixed during selection becomes an unconstrained degree of freedom in the product.** The cost here is substantial — it restricts the sensor's use in mammals and warm-blooded models.
+
+### Interference by competing metabolites
+
+**[EVIDENCE]** Aspartate titrations in the presence of competing amino acids and drugs showed that measurements are **unaffected by glutamate up to 20 mM**, but asparagine can interfere when aspartate is low (<100 µM) and asparagine is high (>3 mM) [@hellweg2024, Figs. 2F, S3D, S3E]. At physiological levels the effect is small: 9.5 mM asparagine produces a 60% fluorescence-ratio increase versus 870% for aspartate [@hellweg2024, Fig. 2C]. Whole-cell mass spectrometry in control HEK293-JI cells gave an aspartate:asparagine ratio of 3.6:1 [@hellweg2024, Fig. S4A].
+
+**[INTERPRETATION]** The authors conclude that asparagine interference should be of minimal concern for experiments in cells [@hellweg2024].
+
+**[MY-INFERENCE]** Two cautions. First, the glutamate tolerance limit (20 mM) coincides with the cited cytosolic glutamate concentration (~20 mM) — the sensor is validated right at the boundary of its operating condition, not comfortably inside it, so any cell type or treatment that raises glutamate above ~20 mM falls outside the validated range. Second, the asparagine argument uses a *whole-cell* 3.6:1 ratio to justify safety for a *cytosolic* sensor. Aspartate is compartmentalised between mitochondria and cytosol — this is the paper's own central theme — so the whole-cell ratio is not the ratio the sensor experiences. The regime where asparagine interferes (low aspartate, high asparagine) is precisely the starvation condition used in many of the paper's own experiments. **[UNVERIFIED]** Whether cytosolic asparagine rises enough under starvation to matter is not measured.
+
+### Crystal structures
+
+**[EVIDENCE]** Three structures were solved [@hellweg2024, Fig. 2A; STAR Methods]:
+
+| Structure | Resolution | PDB |
+|---|---|---|
+| SF-iGluSnFR-S72A, apo | 2.6 Å | [8OVN](https://www.rcsb.org/structure/8OVN) |
+| SF-iGluSnFR-S72A : L-Asp | 1.7 Å | [8OVO](https://www.rcsb.org/structure/8OVO) |
+| AspSnFR : L-Asp | 1.7 Å | [8OVP](https://www.rcsb.org/structure/8OVP) |
+
+**[EVIDENCE]** In AspSnFR, the aspartate β-carboxylate hydrogen-bonds to R24, R75, S90 and H164; the α-carboxylate to R75, R97 and main-chain atoms of D92 and T140; the α-amine to D92, D182 and the S90 main chain (gltI numbering). **Of these contact residues, only D92 was introduced during engineering** [@hellweg2024].
+
+**[INTERPRETATION]** The authors propose that the other five mutations act not by contacting the ligand but by optimising the protein's conformation around the pivotal D92 substitution, minimising the energy of the hydrogen-bonding network [@hellweg2024]. They note that W211 (from Y211) forms a hydrogen-bond network with D92 and D182, and that an extra bridging water appears between D92 and D182 that is absent in the parent.
+
+**[MY-INFERENCE]** This is the structural statement of a general principle in directed evolution: **one mutation does the chemistry, the rest pay for it.** D92 introduces a carboxylate that discriminates aspartate's shorter side chain from glutamate's, but it is energetically costly in the parent background — which is exactly why T92D alone was non-functional in the cytosol. The five DMS mutations are second-site compensatory substitutions. A purely rational design targeting only the binding pocket would very likely have produced T92D and stopped; it took an unbiased scan over all 247 positions to find the compensators, because their positions are not predictable from the ligand contacts. **This is the strongest argument in the paper for DMS over rational design, and the authors state it only obliquely.**
+
+**[EVIDENCE]** A citrate molecule was found in the binding pocket of the apo SF-iGluSnFR-S72A structure; citrate was present at 1.5 M in the crystallisation condition. Competition titrations ruled out citrate interference with sensor performance [@hellweg2024, Figs. S3A–S3C].
+
+**[MY-INFERENCE]** Good practice, correctly handled: an unexpected ligand in a crystal structure was identified as a crystallisation artefact and then tested functionally rather than argued away. Note however that the "apo" structure is therefore not truly ligand-free, so conformational comparisons between it and the aspartate-bound form are **apo-with-citrate versus aspartate-bound**, not empty versus full.
+
+### The transduction mechanism
+
+**[EVIDENCE]** Aligning the structures on the sfGFP domain shows very similar chromophore conformations, but in the aspartate-bound structure **N497 sits closer to the chromophore's hydroxyl group**, with a subtle reorientation of H255. Residues 26–40 of the binding domain form a **three-stranded β-sheet in the apo structure but a two-stranded β-sheet in the aspartate-bound structure**; in the bound form N35 and Q36 interact with linker residues N498 and S254 [@hellweg2024, Figs. S5C–S5E].
+
+**[INTERPRETATION]** The authors propose that this conformational change alters the chromophore's local pK~a~, a recognised mechanism for fluorescence modulation in GFP-based sensors, and that interactions among linker, barrel and the 26–40 β-sheet are crucial for transducing binding to the fluorophore [@hellweg2024].
+
+**[HYPOTHESIS]** They further suggest that **targeted engineering of residues 26–40 together with the interacting linker and barrel residues could profoundly enhance sensor performance** [@hellweg2024].
+
+**[MY-INFERENCE]** The authors themselves flag a caveat worth preserving: the markedly different sfGFP orientations relative to the binding domain **may be influenced by crystal packing**. Crystal structures are low-temperature, high-concentration snapshots of one conformer selected by the lattice; a conformational difference seen between two crystals in different space groups (here P3~1~21, P2~1~2~1~2~1~ and P12~1~1 — all different) is not by itself evidence of a solution-state allosteric pathway. The mechanism is plausible and consistent with the ε/QY data above, but the structural evidence for *this specific* pathway is suggestive rather than demonstrated. A mutational test of residues 26–40 would convert the hypothesis into evidence — which is, conveniently, exactly the experiment the authors propose.
+
+## Application in cells (Figures 3–5)
+
+These sections matter less as method and more as validation, so I treat them more briefly.
+
+### Detecting perturbations of cytosolic aspartate (Figure 3)
+
+**[EVIDENCE]** Key results [@hellweg2024]:
+
+- Nutrient starvation (3 h, no glutamine/pyruvate/glucose) reduced the fluorescence ratio to ~0.7-fold; 10 mM external aspartate restored it to 1.1-fold of basal (Figs. 3A, 3B).
+- In SLC1A3-overexpressing cells, 1 mM aspartate raised the ratio to 1.5-fold over ~15 min (Figs. 3C, 3D). By flow cytometry, aspartate uptake fitted a sigmoidal dose response with **K~0.5~ = 9–47 µM (95% CI)**, blocked by the inhibitor TFB-TBOA (Fig. 3F).
+- A second, non-saturating uptake phase above 10 mM external aspartate was **not** blocked by TFB-TBOA (Fig. 3F).
+- Co-expressing guinea-pig asparaginase (gpASNase1), which converts asparagine to aspartate, made the sensor report asparagine uptake: **K~0.5~ = 20–34 µM**, shifted to 0.54–0.74 mM by 10 mM competing alanine (Figs. 3G, 3H).
+- Glutamine withdrawal, glutaminase inhibition (CB-839), or respiratory-chain inhibition (rotenone, antimycin A) each depleted cytosolic aspartate; pyruvate partially rescued it (Fig. 3I).
+
+**[INTERPRETATION]** The authors conclude that aspartate production from glutamine occurs in mitochondria and depends on respiratory-chain activity, and that cytosolic aspartate can therefore serve as a fluorescent proxy for redox state and mitochondrial respiration [@hellweg2024].
+
+**[MY-INFERENCE]** The gpASNase1 experiment is the most inventive piece of assay design in the paper: a sensor for X is converted into a sensor for Y by co-expressing an enzyme that converts Y into X. This is a *coupled-enzyme assay* implemented genetically, and it generalises to any metabolite one enzymatic step away from an existing sensor. The cost is that the readout now convolves transport and conversion kinetics, so the reported K~0.5~ = 20–34 µM is an apparent constant for the *coupled* system, not for SLC1A3/SLC1A5 transport alone. The authors' own wording ("uptake and its conversion to aspartate") respects this; a casual reading would not.
+
+**[INTERPRETATION]** The authors suggest the non-inhibitable high-concentration uptake phase reflects passive diffusion or "hitchhiking" through other endogenous transporters [@hellweg2024]. **[MY-INFERENCE]** This is offered without a direct test, and an alternative is not excluded: at >10 mM external aspartate, extracellular aspartate could affect the sensor directly in damaged or permeabilised cells. The condition is explicitly supraphysiological, so little rests on it.
+
+### Pharmacological landscape (Figure 4)
+
+**[EVIDENCE]** 30 small-molecule probes across 16 metabolic processes, at 4 concentrations spanning four orders of magnitude, in 5 nutrient conditions, giving **607 perturbations**; run in 384-well live-cell high-content imaging over 11 plates, yielding ~13,000 multichannel images and ~18.5 million analysed cells, reduced to 618 data points. Significance cut-offs were set at 3× the SD of the neutral control; values were normalised to neutral control (0%) and CCCP (−100%) [@hellweg2024, Figs. 4A, 4B; Tables S2, S3].
+
+**[EVIDENCE]** Selected outcomes: UCPH-101 and TFB-TBOA lowered aspartate only in aspartate-containing medium; ASCT2i, designed against SLC1A5, instead impeded aspartate *uptake*; CB-839 inhibited aspartate production from glutamine dose-dependently while Compound 968 did not; ETC inhibitors lowered cytosolic aspartate but *raised* it in aspartate-supplemented medium; MitoQ reduced aspartate only in the presence of GlutaMax.
+
+**[INTERPRETATION]** The authors conclude that the metabolic outcome of a pharmacological intervention on aspartate is strongly nutrient-context dependent, and that nutrient composition must be considered when interpreting such screens [@hellweg2024].
+
+**[MY-INFERENCE]** The normalisation deserves scrutiny. Defining the scale by two controls (neutral = 0%, CCCP = −100%) makes "percent effect" meaningful only relative to CCCP's effect *in that medium*. If CCCP's absolute effect differs between nutrient conditions — which is likely, since the aspartate baseline itself differs by more than an order of magnitude between starvation and glutamine-replete conditions — then equal normalised values across media do not represent equal absolute changes in aspartate concentration. **[UNVERIFIED]** Table S3 contains raw ratios and the authors state raw values were also grouped for comparison, so this is checkable rather than a flaw. It matters for any cross-condition comparison, which is the panel's whole point.
+
+**[MY-INFERENCE]** A significance threshold of 3 SD of the neutral control, applied across 607 perturbations, implies an expected number of false positives of order $607 \times 2\Phi(-3) \approx 607 \times 0.0027 \approx 1.6$ if the null distribution is normal. That is acceptable for a screen but means isolated single-condition hits (MitoQ's GlutaMax-specific effect, for instance) should be treated as hypothesis-generating. No multiple-comparison correction is described.
+
+### Ca²⁺-dependent mitochondrial aspartate export (Figure 5)
+
+**[EVIDENCE]** In HCT116 cells with endogenous SLC25A12 knocked out and HA-tagged SLC25A12 re-introduced under a doxycycline-inducible promoter, plus stable cytosolic AspSnFR [@hellweg2024]:
+
+- 100 nM thapsigargin (which raises cytosolic Ca^2+^) caused a rapid **27% increase** in fluorescence ratio (Fig. 5D).
+- 5 mM AOA, inhibiting the mitochondrial transaminase GOT2, **abolished** the thapsigargin effect (Fig. 5D).
+- Parallel whole-cell mass spectrometry 15 min after thapsigargin showed **no significant change** in whole-cell aspartate, glutamate, asparagine or glutamine (Fig. S4E, Table S4).
+- Calibration against MS-quantified steady-state concentrations gave a cytosolic dynamic range of 0.098–0.46 fluorescence ratio (370% change) and apparent **K~0.5~ = 1.1 mM**, close to the 0.9 mM from purified protein (Fig. S4F).
+- Using that calibration: doxycycline induction raised resting cytosolic aspartate from 3.2 ± 1.1 to 8.5 ± 1.0 mM with 2 mM glutamine, or from 0.19 ± 0.03 to 0.47 ± 0.10 mM under starvation. Thapsigargin then raised it from 0.47 to **1.5 mM (95% CI 0.9–2.6 mM)** (Fig. 5E).
+
+**[INTERPRETATION]** The authors conclude that SLC25A12 is a rapidly responding, direct route coupling Ca^2+^ signalling to mitochondrial aspartate export, establishing it as a link between cellular signalling, mitochondrial respiration and metabolism [@hellweg2024].
+
+**[MY-INFERENCE]** The experimental logic here is the strongest in the paper, and worth extracting as a template for *proving a sensor reports what you claim*. Three independent controls converge:
+
+1. **A genetic control** — the transporter is knocked out and re-expressed inducibly, so the ±Dox comparison isolates SLC25A12 from its homolog SLC25A13 (chosen cell line has low SLC25A13).
+2. **A pharmacological control** — AOA blocks mitochondrial aspartate *production*, so if the signal came from anywhere other than the mitochondrial pool, AOA should not abolish it. It does.
+3. **An orthogonal-method control** — mass spectrometry shows whole-cell aspartate is unchanged, so the cytosolic rise must be *redistribution between compartments*, not net synthesis. This is the key control: it is the one that converts "cytosolic aspartate went up" into "aspartate moved out of mitochondria".
+
+The third control also illustrates why the sensor adds something MS cannot: MS sees zero change because it averages over compartments, while the sensor sees a 3-fold change because it is compartment-specific. **[MY-INFERENCE]** The weak point is the calibration itself: converting ratio to concentration uses a curve built from whole-cell MS concentrations plotted against cytosolic fluorescence ratios, which assumes a fixed relationship between whole-cell and cytosolic aspartate across the calibration conditions. That assumption is exactly what the thapsigargin experiment shows can break. The absolute concentrations (0.47 → 1.5 mM) therefore carry more systematic uncertainty than the stated confidence interval suggests; the *relative* change is on firmer ground.
+
+## Comparison with jAspSnFR3
+
+**[EVIDENCE]** After this work was disclosed, Davidsen et al. published **jAspSnFR3**, which has **less temperature sensitivity** and a **higher ΔF/F** than AspSnFR [@hellweg2024, citing Davidsen et al. 2024, eLife, [10.7554/eLife.90024.2](https://doi.org/10.7554/eLife.90024.2)].
+
+**[INTERPRETATION]** The authors argue that absolute brightness ($\varepsilon \times \Phi$) is a more reliable performance metric than ΔF/F, because ΔF/F can mislead for sensors with low baseline fluorescence that are susceptible to background noise. They further note that competition titrations are not yet reported for jAspSnFR3, that jAspSnFR3 shows marked pH sensitivity over pH 6.5–9 where AspSnFR is stable over 7–9, and that AspSnFR has been shown to detect both increases and decreases in aspartate [@hellweg2024].
+
+**[MY-INFERENCE]** The brightness-versus-ΔF/F argument is technically correct and worth internalising as a general principle for sensor characterisation:
+
+$$
+\frac{\Delta F}{F} = \frac{F_{\text{bound}} - F_{\text{apo}}}{F_{\text{apo}}},
+$$ {#eq-aspsnfr-dff}
+
+which diverges as $F_{\text{apo}} \to 0$. A sensor can therefore post a spectacular ΔF/F simply by being very dim in the apo state, while delivering a *worse* signal-to-noise ratio in practice, because the shot noise and the autofluorescence background do not shrink with $F_{\text{apo}}$. For photon-limited measurements the relevant figure of merit is the absolute photon flux difference, not its ratio to a small baseline. Notably, AspSnFR's own apo brightness is 3.6 versus 40 bound — it is itself a low-baseline sensor, which is what makes its 1,000% ΔF/F possible.
+
+That said, this comparison is written by the authors of one of the two sensors, in their own discussion, about a competing sensor they did not test side by side. It is a reasonable set of points, but it is **advocacy, not a benchmark**. A direct head-to-head comparison under identical conditions does not exist in either paper. **[MY-INFERENCE]** For the specific stated weakness of AspSnFR — temperature sensitivity at 37 °C — the authors concede jAspSnFR3 is better, and that concession is more informative than the counter-arguments.
+
+## Claim ledger
+
+| Claim | Tag | Location | Comment |
+|---|---|---|---|
+| Purified AspSnFR: 1,000% increase, K~0.5~ = 0.9 mM | **[EVIDENCE]** | Fig. 2C | Well-constrained CI |
+| 52-fold selectivity over glutamate | **[EVIDENCE]** | Fig. 2C | CI 36–76 mM; solid |
+| 35-fold selectivity over asparagine | **[EVIDENCE]** | Fig. 2C | CI spans 20–270 mM; soft |
+| T92D non-functional in cytosol but functional on surface | **[EVIDENCE]** | Figs. S1E, S1F | Pivotal for method |
+| DMS library = 4,448 variants | **[EVIDENCE]** | Table S1, Methods | Arithmetic gives 4,446 |
+| Mutations other than D92 act by conformational optimisation | **[INTERPRETATION]** | Discussion | Structure-based, plausible |
+| Residues 26–40 engineering could enhance performance | **[HYPOTHESIS]** | Discussion | Explicit, untested |
+| Temperature sensitivity caused by room-temperature FACS | **[INTERPRETATION]** | Discussion | Mechanistically plausible, untested |
+| Ca^2+^ stimulates SLC25A12 aspartate export in live cells | **[INTERPRETATION]** | Fig. 5D, 5E | Three independent controls |
+| Absolute brightness beats ΔF/F as a metric | **[INTERPRETATION]** | Discussion | Correct in principle; self-interested context |
+| Screen optimised brightness, not the stated affinity target | **[MY-INFERENCE]** | — | From gate conditions in Methods |
+| Entire response is Δε, not ΔQY | **[MY-INFERENCE]** | From Fig. 2D | 10.5× vs 1.07× |
+| Glutamate tolerance limit coincides with physiological level | **[MY-INFERENCE]** | — | 20 mM vs ~20 mM |
+| Whole-cell asp:asn ratio does not justify cytosolic safety | **[MY-INFERENCE]** | — | Compartmentalisation is the paper's own theme |
+| Exact cause of T92D cytosolic failure | **[UNVERIFIED]** | — | Folding vs coupling not distinguished |
+| Why N93R (9%) was dropped and Y211W (5%) kept | **[UNVERIFIED]** | — | Not stated |
+| Whether CCCP normalisation is comparable across media | **[UNVERIFIED]** | — | Checkable in Table S3 |
+
+## Limitations
+
+**Stated by the authors** [@hellweg2024, "Limitations of the study"] **[INTERPRETATION]**:
+
+- Cytosolic AspSnFR infers mitochondrial export indirectly; a mitochondrially targeted sensor would be more direct.
+- Performance outside immortalised cell lines — in organelles, primary cells, organoids or live organisms — has not been assessed.
+- Temperature sensitivity above 30 °C is the primary limitation (stated in the Discussion).
+
+**Identified here** **[MY-INFERENCE]**:
+
+- The screen's selection pressure did not match the stated engineering objective (affinity), and the temperature artefact is a direct consequence of unconstrained selection conditions. Both are design issues, not accidents.
+- The asparagine selectivity figure rests on an unsaturated titration with a 13-fold confidence interval.
+- The glutamate tolerance is validated at, not above, the physiological cytosolic concentration.
+- The asparagine-interference safety argument uses whole-cell data for a compartment-specific sensor.
+- The absolute cytosolic concentrations rest on a calibration whose core assumption (fixed whole-cell-to-cytosol relationship) is the very thing the key experiment perturbs.
+- The structural transduction pathway is inferred from crystals in three different space groups, with crystal packing acknowledged as a possible contributor.
+- No multiple-comparison correction is described for 607 perturbations.
+
+## Reproducibility
+
+**[EVIDENCE]** Strong, and better than typical [@hellweg2024, "Data and code availability"; Key Resources Table]:
+
+| Item | Availability |
+|---|---|
+| Plasmid | Addgene **#201394** (pcDNA3.1/Neo cyto-AspSnFR) |
+| Crystal structures | PDB **8OVN**, **8OVO**, **8OVP** |
+| Mass spectrometry | MetaboLights **MTBLS10035** |
+| NGS (DMS) data | ENA **PRJEB75325** |
+| Cell line (HEK293-JI-SLC1A3) | RESOLUTE **CE029W-F** |
+| Protein sequences | Given in full in STAR Methods |
+| Code | **None** — "This paper does not report original code" |
+
+**[MY-INFERENCE]** The absence of original code is the one real reproducibility gap, and it is specifically a gap in the part most relevant to library work: the DMS analysis is described as a "custom python script, using an adaptation of mutagenesis-visualization", and that adaptation is not deposited. The raw reads are in ENA, so the analysis is repeatable in principle but not reproducible as performed. The article is **CC BY 4.0**, so figures and text may be reused with attribution — unusual and useful.
+
+## Relevance to my research
+
+**[MY-INFERENCE]** The directly transferable elements, in order of usefulness:
+
+1. **The pipeline itself** — DMS library → mammalian surface display with single-copy integration → FACS with alternating positive/negative selection → NGS → combine top hits → re-screen the same library at higher stringency in the new background. This is a complete, validated recipe.
+2. **Screen in the compartment you will use.** The T92D result is the empirical justification, and it is cheap to ignore and expensive to get wrong.
+3. **Every fixed condition during selection becomes unconstrained in the product.** Temperature here; by the same logic, pH, ionic strength, expression level and competing metabolites. If performance at 37 °C matters, sort at 37 °C.
+4. **Selection acts on the gate, not on the goal.** Write down explicitly what the FACS gate rewards before designing the library.
+5. **Report ε and Φ separately, not only ΔF/F.** Both for honesty and because the split identifies the photophysical mechanism.
+6. **Characterise against competing ligands by competition titration**, not only by single-ligand titrations — the authors use this as their main technical criticism of a competitor, and it is a fair one.
+
+## Links
+
+- Concepts to create: `ligand-binding-equilibrium` (@eq-aspsnfr-langmuir, @eq-aspsnfr-sensitivity), `fluorescent-protein-photophysics` (ε, Φ, brightness, chromophore pK~a~), `deep-mutational-scanning`, `sensor-performance-metrics` (ΔF/F versus brightness), `facs-selection-design`.
+- Related parts: [Genetically Encoded Fluorescent Biosensors](../03-biosensors/index.qmd), [Protein Engineering and Protein Libraries](../04-protein-engineering/index.qmd), [Experimental Methods](../05-experimental-methods/index.qmd).
+- Related papers to add: Davidsen et al. 2024 (jAspSnFR3, eLife); Marvin et al. 2018 (iGluSnFR variants, the direct parent); Fowler & Fields 2014 (DMS); Hellweg et al. 2023 (the group's earlier multicolour biosensor method, *Nat. Chem. Biol.* 19:1147).
+
+## Items to verify
+
+- **[UNVERIFIED]** DMS library size: 4,446 by arithmetic versus 4,448 as stated. Check Table S1.
+- **[UNVERIFIED]** Whether N93R was tested and rejected, or simply not pursued.
+- **[UNVERIFIED]** Whether cytosolic (not whole-cell) asparagine rises under starvation into the interference regime.
+- **[UNVERIFIED]** Whether CCCP's absolute effect is comparable across the five nutrient conditions (Table S3 has raw ratios).
+- **[UNVERIFIED]** Whether differential chromophore maturation between sfGFP and mScarlet-I affects the ratiometric calibration.
+- **[UNVERIFIED]** Whether jAspSnFR3's reported properties were measured under conditions comparable to AspSnFR's.

@@ -31,3 +31,6 @@ desktop.ini
 ~$*
 
 **/*.quarto_ipynb
+
+# Article PDFs (usually under publisher copyright; keep local only)
+pdfs/

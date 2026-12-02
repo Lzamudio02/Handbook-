@@ -60,6 +60,7 @@ book:
     - part: "Paper Notes"
       chapters:
         - papers/index.qmd
+        - papers/hellweg2024.qmd
 
     - references.qmd
 
