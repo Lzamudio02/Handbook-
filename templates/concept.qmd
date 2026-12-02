@@ -1,0 +1,75 @@
+<!--
+TEMPLATE: Concept documentation
+
+Use:   one file per concept; the single place where the concept is explained.
+Copy:  concepts/<concept-id>.qmd   (lowercase, hyphens: e.g. quantum-yield)
+Then:  - replace every UPPERCASE placeholder;
+       - register the file under "Concept Library" in _quarto.yml;
+       - delete these instruction comments.
+
+Claim tags (see the Conventions appendix):
+  **[EVIDENCE]**        measured/observed result reported in a cited source
+  **[INTERPRETATION]**  conclusion drawn by the authors of a cited source
+  **[HYPOTHESIS]**      proposed, untested explanation or prediction
+  **[MY-INFERENCE]**    my own reasoning, not stated in a cited source
+  **[UNVERIFIED]**      not yet checked; must be resolved
+Textbook-level definitions still need a citation (textbook or review).
+-->
+
+# CONCEPT NAME {#sec-concept-CONCEPT-ID}
+
+**Also known as:** SYNONYMS · **Status:** draft / reviewed · **Last updated:** YYYY-MM-DD
+
+## Definition
+
+One or two sentences, precise and self-contained, with a citation. [@CITEKEY]
+
+## First principles
+
+Explain the concept from physical and mathematical principles. State what is assumed and why.
+
+## Mathematical description
+
+$$
+EQUATION
+$$ {#eq-CONCEPT-ID}
+
+where:
+
+- $SYMBOL$ is DESCRIPTION (UNITS);
+- $SYMBOL$ is DESCRIPTION (UNITS).
+
+**Assumptions and validity range:**
+
+**Limiting cases / sanity checks:**
+
+## Biological and experimental relevance
+
+How the concept appears in protein engineering, biosensors or experiments.
+
+- STATEMENT. **[EVIDENCE]** [@CITEKEY]
+- STATEMENT. **[INTERPRETATION]** [@CITEKEY]
+
+## How it is measured
+
+Observable quantities, typical experimental approaches and sources of error. Link to methodology entries where they exist.
+
+## Common misconceptions and pitfalls
+
+- PITFALL. **[MY-INFERENCE]** or [@CITEKEY]
+
+## Worked example (optional)
+
+A short calculation. Use a Python cell only if code clarifies the concept; place reusable functions in `scripts/`.
+
+## Related concepts
+
+- @sec-concept-OTHER-ID: one sentence on how they relate.
+
+## Key references
+
+- [@CITEKEY]: why this reference is useful.
+
+## Items to verify
+
+- STATEMENT TO CHECK. **[UNVERIFIED]**

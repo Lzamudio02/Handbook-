@@ -1,0 +1,15 @@
+# Overview: Scientific Synthesis {#sec-part-scientific-synthesis .unnumbered}
+
+## Scope
+
+This part integrates concepts, methods and literature into original reasoning: research questions, design rationales and hypotheses. Because most content here is the author's own reasoning, the tags **[HYPOTHESIS]** and **[MY-INFERENCE]** are expected to be used extensively, and every supporting claim should link to the corresponding concept or paper note.
+
+## Planned topics
+
+- Open questions and research gaps.
+- Design rationales for biosensor engineering.
+- Hypotheses and proposed experiments.
+
+## Chapters
+
+*No chapters yet.* Each new chapter is added to this folder and registered under this part in `_quarto.yml`.

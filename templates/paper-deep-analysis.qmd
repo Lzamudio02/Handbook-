@@ -1,0 +1,105 @@
+<!--
+TEMPLATE: Deep article analysis
+
+Use:   full critical analysis of an article central to the research.
+Copy:  papers/<citekey>.qmd (or expand an existing triage note in place)
+Then:  - replace every UPPERCASE placeholder;
+       - register the file under "Paper Notes" in _quarto.yml;
+       - delete these instruction comments.
+
+Claim tags (see the Conventions appendix):
+  **[EVIDENCE]**        measured/observed result reported in the article
+  **[INTERPRETATION]**  conclusion drawn by the authors
+  **[HYPOTHESIS]**      proposed, untested explanation or prediction
+  **[MY-INFERENCE]**    my own reasoning, not stated in the article
+  **[UNVERIFIED]**      not yet checked; must be resolved
+Every [EVIDENCE] and [INTERPRETATION] statement needs a location
+(figure, table, section, supplementary item) in the article.
+
+Do not copy figures from the article unless its licence permits reuse;
+describe them and cite the figure number instead.
+-->
+
+# SHORT TITLE {#sec-paper-CITEKEY}
+
+**Reference:** [@CITEKEY]
+
+**Status:** deep analysis · **Date:** YYYY-MM-DD · **Triage note:** included below / not applicable
+
+## Summary
+
+Three to five sentences, in my own words: question, approach, main result, main limitation.
+
+## Background and motivation
+
+What gap does the article address, and what was known before? Link concepts rather than re-explaining them.
+
+- STATEMENT. **[INTERPRETATION]** [@CITEKEY]
+- See @sec-concept-CONCEPT-ID.
+
+## Research question and hypothesis
+
+- **Question:**
+- **Authors' hypothesis:** STATEMENT. **[HYPOTHESIS]** [@CITEKEY]
+
+## Experimental design
+
+| Element | Description | Location |
+|---|---|---|
+| System / construct |  |  |
+| Independent variable(s) |  |  |
+| Readout(s) and units |  |  |
+| Controls (positive / negative) |  |  |
+| Replicates (biological / technical) |  |  |
+| Statistical analysis |  |  |
+
+## Results
+
+One subsection per key figure or result.
+
+### Figure X: SHORT DESCRIPTION
+
+- What was measured: **[EVIDENCE]** (Fig. X)
+- What the authors conclude: **[INTERPRETATION]** (Section Y)
+- Whether the evidence supports the conclusion: **[MY-INFERENCE]**
+
+## Quantitative and physical analysis
+
+Equations, models or fits used in the article. Define every variable, its units and the model's assumptions. Reproduce calculations here if useful; place reusable code in `scripts/`.
+
+## Claim ledger
+
+| Claim | Tag | Location in article | Comment |
+|---|---|---|---|
+|  | **[EVIDENCE]** |  |  |
+|  | **[INTERPRETATION]** |  |  |
+|  | **[HYPOTHESIS]** |  |  |
+|  | **[MY-INFERENCE]** | — |  |
+|  | **[UNVERIFIED]** |  |  |
+
+## Limitations
+
+- Stated by the authors: **[INTERPRETATION]** (Section Y)
+- Identified by me (methodological or conceptual): **[MY-INFERENCE]**
+
+## Reproducibility
+
+- Data availability:
+- Code availability:
+- Materials (plasmids, strains) availability:
+- Sufficient methodological detail to reproduce: yes / partly / no. **[MY-INFERENCE]**
+
+## Relevance and open questions
+
+- Relevance to my research: **[MY-INFERENCE]**
+- Open question or follow-up idea: **[HYPOTHESIS]**
+
+## Links
+
+- Concepts: @sec-concept-CONCEPT-ID
+- Methods: @sec-METHOD-ID
+- Related papers: @sec-paper-OTHERKEY
+
+## Items to verify
+
+- STATEMENT TO CHECK. **[UNVERIFIED]**

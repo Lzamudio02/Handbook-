@@ -1,0 +1,72 @@
+<!--
+TEMPLATE: Brief article analysis (triage)
+
+Use:   first reading of an article (target: 15–30 minutes).
+Copy:  papers/<citekey>.qmd   (citekey = Better BibTeX key, e.g. macdonald2023)
+Then:  - replace every UPPERCASE placeholder;
+       - register the file under "Paper Notes" in _quarto.yml;
+       - delete these instruction comments.
+
+Claim tags (see the Conventions appendix):
+  **[EVIDENCE]**        measured/observed result reported in the article
+  **[INTERPRETATION]**  conclusion drawn by the authors
+  **[HYPOTHESIS]**      proposed, untested explanation or prediction
+  **[MY-INFERENCE]**    my own reasoning, not stated in the article
+  **[UNVERIFIED]**      not yet checked; must be resolved
+Every [EVIDENCE] and [INTERPRETATION] statement needs a location
+(figure, table, section) in the article.
+-->
+
+# SHORT TITLE {#sec-paper-CITEKEY}
+
+**Reference:** [@CITEKEY]
+
+**Status:** triage · **Date read:** YYYY-MM-DD · **Deep analysis planned:** yes / no
+
+## Question
+
+What question does the article address? One or two sentences, in my own words.
+
+## System and approach
+
+- **Biological system / protein:**
+- **Main method(s):**
+- **Type of study:** (e.g. new tool, mechanistic study, screen, review)
+
+## Central claim
+
+State the main claim and classify it.
+
+- CLAIM. **[INTERPRETATION]** (location: Fig. X / Section Y)
+
+## Key evidence
+
+The two or three results that most directly support the central claim.
+
+1. RESULT. **[EVIDENCE]** (Fig. X)
+2. RESULT. **[EVIDENCE]** (Fig. X)
+
+## First-pass concerns
+
+Missing controls, unclear methods, statistics, generalisability.
+
+- CONCERN. **[MY-INFERENCE]**
+
+## Relevance to my research
+
+- RELEVANCE. **[MY-INFERENCE]**
+
+## Links
+
+- Concepts: @sec-concept-CONCEPT-ID
+- Related papers: @sec-paper-OTHERKEY
+
+## Open items
+
+- STATEMENT TO CHECK. **[UNVERIFIED]**
+
+## Decision
+
+- [ ] Archive (not relevant)
+- [ ] Keep as triage note
+- [ ] Promote to deep analysis (`templates/paper-deep-analysis.qmd`)

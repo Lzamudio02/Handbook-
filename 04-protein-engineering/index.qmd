@@ -1,0 +1,17 @@
+# Overview: Protein Engineering and Protein Libraries {#sec-part-protein-engineering .unnumbered}
+
+## Scope
+
+This part addresses how protein variants are designed, generated and selected. Narrative chapters cover rational design, directed evolution and the design of protein libraries, including DIMPLE, with attention to library size, diversity and coverage as quantitative quantities.
+
+## Planned topics
+
+- Rational and semi-rational design.
+- Directed evolution: diversification, selection and screening.
+- Mutagenesis strategies and their mutational spectra.
+- Library design, including DIMPLE.
+- Library statistics: size, diversity, coverage and bias.
+
+## Chapters
+
+*No chapters yet.* Each new chapter is added to this folder and registered under this part in `_quarto.yml`.

@@ -1,0 +1,18 @@
+# Overview: Computational Biology and Bioinformatics {#sec-part-computational-biology .unnumbered}
+
+## Scope
+
+This part covers the computational tools used to design, analyse and interpret experiments. Code is written primarily in Python, is explained rather than only presented, and is kept reproducible. R is supported by the project structure but R code is currently not executed (see @sec-conventions).
+
+## Planned topics
+
+- Sequence analysis and alignment.
+- Working with Geneious Prime.
+- Protein structure and its computational analysis.
+- Analysis of sequencing data from libraries and screens.
+- Flow cytometry data analysis.
+- Reproducible scientific computing.
+
+## Chapters
+
+*No chapters yet.* Each new chapter is added to this folder and registered under this part in `_quarto.yml`.

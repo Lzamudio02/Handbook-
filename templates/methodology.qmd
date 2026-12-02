@@ -1,0 +1,97 @@
+<!--
+TEMPLATE: Methodology documentation
+
+Use:   one file per experimental or computational method, at the level of
+       principles, critical parameters and quality control.
+Place: 05-experimental-methods/<method-id>.qmd  (experimental)
+       06-computational-biology/<method-id>.qmd (computational)
+Then:  - replace every UPPERCASE placeholder;
+       - register the file under the corresponding part in _quarto.yml;
+       - delete these instruction comments.
+
+Confidentiality: do NOT include internal laboratory protocols, unpublished
+results or confidential sequences. Describe published or generic methods
+and cite their sources.
+
+Claim tags (see the Conventions appendix):
+  **[EVIDENCE]**        measured/observed result reported in a cited source
+  **[INTERPRETATION]**  conclusion drawn by the authors of a cited source
+  **[HYPOTHESIS]**      proposed, untested explanation or prediction
+  **[MY-INFERENCE]**    my own reasoning, not stated in a cited source
+  **[UNVERIFIED]**      not yet checked; must be resolved
+-->
+
+# METHOD NAME {#sec-METHOD-ID}
+
+**Type:** experimental / computational · **Status:** draft / reviewed · **Last updated:** YYYY-MM-DD
+
+## Purpose
+
+What question does the method answer, and what does it output?
+
+## Principle
+
+The physical, chemical or computational basis of the method, from first principles. Link to concepts rather than re-explaining them (e.g. @sec-concept-CONCEPT-ID).
+
+## Quantitative description
+
+$$
+EQUATION
+$$ {#eq-METHOD-ID}
+
+where each variable is defined with its units, and the model's assumptions are stated.
+
+## Workflow overview
+
+High-level stages only (not a bench protocol).
+
+1. STAGE
+2. STAGE
+3. STAGE
+
+## Critical parameters
+
+| Parameter | Why it matters | Typical consideration | Source |
+|---|---|---|---|
+|  |  |  | [@CITEKEY] |
+
+## Controls
+
+- **Positive control:**
+- **Negative control:**
+- **Other controls:**
+
+## Quality control
+
+Metrics and acceptance criteria used to decide whether a run is valid.
+
+| QC metric | What it detects | Criterion | Source |
+|---|---|---|---|
+|  |  |  | [@CITEKEY] |
+
+## Failure modes and troubleshooting
+
+| Symptom | Possible cause | Diagnostic | Tag |
+|---|---|---|---|
+|  |  |  | **[MY-INFERENCE]** / [@CITEKEY] |
+
+## Data analysis
+
+Analysis steps, software and statistical treatment. Reusable code goes in `scripts/`; exploratory work in `notebooks/`.
+
+## Limitations
+
+- LIMITATION. **[EVIDENCE]** / **[INTERPRETATION]** [@CITEKEY] or **[MY-INFERENCE]**
+
+## Alternatives and comparison
+
+- ALTERNATIVE METHOD: advantages and disadvantages. [@CITEKEY]
+
+## Key references
+
+- [@CITEKEY]: original description of the method.
+- [@CITEKEY]: review or benchmarking study.
+
+## Items to verify
+
+- STATEMENT TO CHECK. **[UNVERIFIED]**

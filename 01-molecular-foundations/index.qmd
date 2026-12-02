@@ -1,0 +1,16 @@
+# Overview: Molecular and Biological Foundations {#sec-part-molecular-foundations .unnumbered}
+
+## Scope
+
+This part introduces the molecular biology required to follow the rest of the handbook, written for a reader with a background in physics and mathematics. Narrative chapters here explain the flow of information from DNA to functional protein and the laboratory representations of that information (sequences, plasmids, constructs).
+
+## Planned topics
+
+- DNA and RNA structure; the genetic code.
+- Transcription, translation and protein expression in common host organisms.
+- Plasmids, vectors and construct architecture.
+- Cloning strategies and the logic of molecular assembly.
+
+## Chapters
+
+*No chapters yet.* Each new chapter is added to this folder and registered under this part in `_quarto.yml`.

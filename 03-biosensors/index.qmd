@@ -1,0 +1,16 @@
+# Overview: Genetically Encoded Fluorescent Biosensors {#sec-part-biosensors .unnumbered}
+
+## Scope
+
+This part covers the design principles, sensing mechanisms and performance characterisation of genetically encoded fluorescent biosensors (GEFBs). Narrative chapters link to concept entries for the underlying photophysics and binding theory, and to paper notes for specific sensors.
+
+## Planned topics
+
+- Fluorescent proteins as reporters.
+- Sensor architectures and transduction mechanisms.
+- Performance metrics and their definitions.
+- Characterisation in vitro and in cells.
+
+## Chapters
+
+*No chapters yet.* Each new chapter is added to this folder and registered under this part in `_quarto.yml`.

@@ -1,0 +1,17 @@
+# Overview: Protein Biophysics {#sec-part-protein-biophysics .unnumbered}
+
+## Scope
+
+This part treats proteins as physical systems. Narrative chapters connect protein structure, stability, dynamics and ligand binding to thermodynamics, statistical mechanics and kinetics, with explicit equations, assumptions and units.
+
+## Planned topics
+
+- Protein structure hierarchy and folding.
+- Thermodynamic stability and its experimental measurement.
+- Ligand binding equilibria and kinetics.
+- Conformational change and allostery.
+- Photophysics of chromophores and fluorophores.
+
+## Chapters
+
+*No chapters yet.* Each new chapter is added to this folder and registered under this part in `_quarto.yml`.

@@ -1,0 +1,18 @@
+# Overview: Experimental Methods {#sec-part-experimental-methods .unnumbered}
+
+## Scope
+
+This part documents experimental methods at the level of principles, critical parameters and quality control. It does not contain internal laboratory protocols. Detailed method entries follow the methodology template in `templates/methodology.qmd`.
+
+## Planned topics
+
+- Molecular cloning and sequence verification.
+- Mutagenesis methods.
+- Fluorescence spectroscopy and microscopy.
+- Fluorescence-activated cell sorting (FACS).
+- CRISPR-based screening.
+- Experimental quality control.
+
+## Chapters
+
+*No chapters yet.* Each new chapter is added to this folder and registered under this part in `_quarto.yml`.

@@ -1,0 +1,33 @@
+# Quarto build output and cache
+_book/
+.quarto/
+/.quarto/
+*_files/
+# Note: _freeze/ is intentionally tracked (reproducible code results).
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Office temporary files
+~$*
+
+**/*.quarto_ipynb

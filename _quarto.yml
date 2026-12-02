@@ -1,0 +1,90 @@
+project:
+  type: book
+  output-dir: _book
+  # Render only book files. Templates, notebooks and README files are
+  # excluded so that they never appear as chapters.
+  render:
+    - "*.qmd"
+    - "!templates/"
+    - "!notebooks/"
+
+book:
+  title: "PhD Research Handbook — Protein Engineering & Biosensors"
+  subtitle: "A living reference for genetically encoded fluorescent biosensors, protein engineering and library design"
+  search: true
+  sidebar:
+    style: docked
+  page-navigation: true
+  # Every chapter file must be registered here.
+  # Part overviews are unnumbered; narrative chapters, concepts and paper
+  # notes added later are numbered automatically.
+  chapters:
+    - index.qmd
+
+    - part: "Molecular and Biological Foundations"
+      chapters:
+        - 01-molecular-foundations/index.qmd
+
+    - part: "Protein Biophysics"
+      chapters:
+        - 02-protein-biophysics/index.qmd
+
+    - part: "Genetically Encoded Fluorescent Biosensors"
+      chapters:
+        - 03-biosensors/index.qmd
+
+    - part: "Protein Engineering and Protein Libraries"
+      chapters:
+        - 04-protein-engineering/index.qmd
+
+    - part: "Experimental Methods"
+      chapters:
+        - 05-experimental-methods/index.qmd
+
+    - part: "Computational Biology and Bioinformatics"
+      chapters:
+        - 06-computational-biology/index.qmd
+
+    - part: "Scientific Literature"
+      chapters:
+        - 07-scientific-literature/index.qmd
+
+    - part: "Scientific Synthesis"
+      chapters:
+        - 08-scientific-synthesis/index.qmd
+
+    - part: "Concept Library"
+      chapters:
+        - concepts/index.qmd
+
+    - part: "Paper Notes"
+      chapters:
+        - papers/index.qmd
+
+    - references.qmd
+
+  appendices:
+    - appendix-conventions.qmd
+
+bibliography: references.bib
+csl: nature.csl
+link-citations: true
+
+format:
+  html:
+    theme: cosmo
+    html-math-method: katex
+    number-sections: true
+    number-depth: 3
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-tools: false
+    crossref:
+      chapters: true
+
+execute:
+  # Re-execute code only when the source of a document changes.
+  freeze: auto
+  echo: true
+  warning: true

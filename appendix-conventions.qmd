@@ -1,0 +1,98 @@
+---
+jupyter: python3
+---
+
+# Conventions {#sec-conventions}
+
+This appendix is the single reference for the conventions used in the handbook. Other chapters link here instead of repeating these rules.
+
+## Claim classification tags {#sec-conventions-tags}
+
+Every statement of scientific content carries one of five tags, written in bold at the start or end of the statement:
+
+| Tag | Use when… | Requires |
+|---|---|---|
+| **[EVIDENCE]** | the statement reports a measured or observed result from a source. | A citation `[@key]`, ideally with figure or table number. |
+| **[INTERPRETATION]** | the statement reports a conclusion the source's authors draw from their evidence. | A citation `[@key]`. |
+| **[HYPOTHESIS]** | the statement is a proposed, untested explanation or prediction. | Its origin: a citation, or **[MY-INFERENCE]** if it is the author's own. |
+| **[MY-INFERENCE]** | the statement is the handbook author's own reasoning, not stated in any cited source. | The premises it is derived from. |
+| **[UNVERIFIED]** | the source or accuracy of the statement has not been checked. | Resolution before the content is considered final. |
+
+Example of usage (schematic, not a real claim):
+
+> The sensor's response saturated above the highest tested concentration **[EVIDENCE]** `[@key, Fig. 2]`. The authors attribute this to … **[INTERPRETATION]** `[@key]`.
+
+## File naming and identifiers {#sec-conventions-ids}
+
+| Item | File | Header identifier | Cross-reference |
+|---|---|---|---|
+| Narrative chapter | `0N-part-name/<topic>.qmd` | `{#sec-<topic>}` | `@sec-<topic>` |
+| Concept | `concepts/<concept-id>.qmd` | `{#sec-concept-<concept-id>}` | `@sec-concept-<concept-id>` |
+| Paper note | `papers/<citekey>.qmd` | `{#sec-paper-<citekey>}` | `@sec-paper-<citekey>` |
+| Figure | `figures/<descriptive-name>.png` | `{#fig-<name>}` | `@fig-<name>` |
+| Equation | — | `{#eq-<name>}` | `@eq-<name>` |
+| Table | — | `{#tbl-<name>}` | `@tbl-<name>` |
+
+Identifiers use lowercase letters, digits and hyphens only. Every new chapter file must be registered in `_quarto.yml`; a file that is not registered is not part of the book.
+
+## Bibliography workflow {#sec-conventions-bibliography}
+
+1. Add the article to Zotero.
+2. Better BibTeX assigns a citation key. The recommended key formula is `auth.lower + year` (e.g. `macdonald2023`).
+3. `references.bib` is kept synchronised by a Better BibTeX automatic export ("Keep updated").
+4. Cite with `[@key]` (parenthetical) or `@key` (narrative). Citations are formatted with the *Nature* citation style (`nature.csl`).
+5. No reference, DOI or bibliographic detail is entered by hand unless it has been verified.
+
+## Mathematics {#sec-conventions-maths}
+
+Equations are written in LaTeX and rendered with KaTeX. Numbered display equations carry a label, and every variable is defined with its units immediately after the equation. As an example of the format, the energy of a single photon is
+
+$$
+E = \frac{h c}{\lambda},
+$$ {#eq-photon-energy}
+
+where $E$ is the photon energy (J), $h$ is the Planck constant (J s), $c$ is the speed of light in vacuum (m s$^{-1}$) and $\lambda$ is the vacuum wavelength (m). The equation is referenced as @eq-photon-energy.
+
+## Code {#sec-conventions-code}
+
+### Python (executed)
+
+Python is the primary language. Executable cells are evaluated when the book is rendered; with `freeze: auto` in `_quarto.yml`, results are cached in `_freeze/` and recomputed only when the source document changes. The cell below is a rendering check: it evaluates @eq-photon-energy using the exact SI values of $h$ and $c$ for an arbitrary example wavelength.
+
+```{python}
+#| label: conventions-python-check
+# Exact SI defining constants (2019 SI redefinition)
+h = 6.62607015e-34      # Planck constant, J s
+c = 299_792_458         # speed of light in vacuum, m s^-1
+e = 1.602176634e-19     # elementary charge, C (used to convert J -> eV)
+
+wavelength_nm = 488     # arbitrary example wavelength, nm
+wavelength_m = wavelength_nm * 1e-9
+
+E_joule = h * c / wavelength_m
+E_eV = E_joule / e
+
+print(f"lambda = {wavelength_nm} nm -> E = {E_joule:.4e} J = {E_eV:.4f} eV")
+```
+
+Reusable functions belong in `scripts/` and are imported into chapters, so that the same code is not duplicated.
+
+### R (prepared, not executed)
+
+The project is prepared for R, but R is not currently installed in the rendering environment, so R code is shown as non-executable blocks. A non-executable R block uses a plain `r` fence:
+
+```r
+# Example only: shown with syntax highlighting, not executed.
+h <- 6.62607015e-34
+c <- 299792458
+lambda <- 488e-9
+h * c / lambda
+```
+
+To enable R execution later:
+
+1. Install R and the R packages `rmarkdown` and `knitr` (and optionally `renv` for reproducible package versions).
+2. Run `quarto check knitr` to confirm that Quarto detects R.
+3. In the chapter that should run R, change the fence from `r` to `{r}`.
+
+Quarto selects one execution engine per document: a document containing any executable `{r}` cell is run with knitr, otherwise with Jupyter. Keep Python and R analyses in separate documents, or use the `reticulate` package within a knitr document if both are required.

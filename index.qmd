@@ -1,0 +1,36 @@
+# Preface {.unnumbered}
+
+## Purpose
+
+This handbook is a living, structured reference built during doctoral research on protein engineering and genetically encoded fluorescent biosensors (GEFBs). It is intended for non-confidential scientific education: it contains no unpublished laboratory results, internal protocols or confidential sequences.
+
+The handbook has two complementary goals:
+
+1. To explain concepts from first principles, connecting biological mechanisms to the underlying physics and mathematics.
+2. To keep a traceable record of the primary literature, separating what was measured from what was concluded.
+
+## How the book is organised
+
+The book is divided into eight thematic parts and two reference libraries.
+
+- **Parts I–VIII** contain *narrative chapters*. A narrative chapter builds an argument or an overview and links to individual concepts and paper notes; it does not reproduce long summaries.
+- The **Concept Library** contains one file per concept. Each concept is defined once and referenced from everywhere else, so that explanations are not duplicated across chapters.
+- The **Paper Notes** contain one file per article, named after its Better BibTeX citation key.
+
+## Classifying claims
+
+Every statement of scientific content should be traceable to its epistemic status. Five tags are used throughout the book:
+
+| Tag | Meaning |
+|---|---|
+| **[EVIDENCE]** | A result directly reported or measured in a cited source. |
+| **[INTERPRETATION]** | A conclusion drawn by the authors of a cited source from their evidence. |
+| **[HYPOTHESIS]** | A proposed explanation or prediction, stated as such in a source or in this book, that has not been tested. |
+| **[MY-INFERENCE]** | An independent inference by the author of this handbook, not stated in the cited source. |
+| **[UNVERIFIED]** | A statement whose source or accuracy has not yet been checked. It must be resolved before the content is considered final. |
+
+The full set of conventions (file naming, cross-reference prefixes, the bibliography workflow and the use of code) is documented in @sec-conventions.
+
+## Templates
+
+Four templates are available in the `templates/` folder: a brief article analysis (triage), a deep article analysis, concept documentation and methodology documentation. They are not rendered as part of the book; copy a template to the appropriate folder to start a new entry.

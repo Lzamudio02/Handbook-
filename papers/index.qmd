@@ -1,0 +1,19 @@
+# Overview: Paper Notes {#sec-papers .unnumbered}
+
+## Purpose
+
+The Paper Notes library contains one file per article. Each file is named after the article's Better BibTeX citation key, so that the note, the bibliography entry and the in-text citation share a single identifier.
+
+## Adding a paper note
+
+1. Confirm that the article is in `references.bib` (exported from Zotero with Better BibTeX) and note its citation key, e.g. `macdonald2023`.
+2. Copy `templates/paper-triage.qmd` (first reading) or `templates/paper-deep-analysis.qmd` (full analysis) to `papers/<citekey>.qmd`.
+3. Set the chapter header to `# <Short title> {#sec-paper-<citekey>}` and cite the article with `[@<citekey>]`.
+4. Register the file under the *Paper Notes* part in `_quarto.yml`.
+5. Link to it from anywhere in the book with `@sec-paper-<citekey>`.
+
+A triage note can later be expanded into a deep analysis in the same file.
+
+## Paper notes
+
+*No paper notes yet.*

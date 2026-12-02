@@ -1,0 +1,7 @@
+# Python packages required to render the handbook.
+# Listed for reproducibility; install only when needed:
+#   python -m pip install -r requirements.txt
+jupyter
+nbformat
+ipykernel
+pyyaml

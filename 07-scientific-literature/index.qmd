@@ -1,0 +1,15 @@
+# Overview: Scientific Literature {#sec-part-scientific-literature .unnumbered}
+
+## Scope
+
+This part organises the literature by theme. Narrative chapters here are curated reading maps: they place individual paper notes (in the Paper Notes library) in context, compare approaches and identify open questions. Individual articles are analysed in their own files, not here.
+
+## Planned topics
+
+- Reading maps by research area.
+- Comparative tables across studies.
+- Methodological trends and recurring limitations.
+
+## Chapters
+
+*No chapters yet.* Each new chapter is added to this folder and registered under this part in `_quarto.yml`.

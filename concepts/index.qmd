@@ -1,0 +1,16 @@
+# Overview: Concept Library {#sec-concepts .unnumbered}
+
+## Purpose
+
+The Concept Library contains one file per concept. Each concept is explained once, from first principles, and referenced from narrative chapters and paper notes. This avoids duplicating explanations across the book.
+
+## Adding a concept
+
+1. Copy `templates/concept.qmd` to `concepts/<concept-id>.qmd`, using a short lowercase identifier with hyphens (e.g. `concepts/quantum-yield.qmd`).
+2. Set the chapter header to `# <Concept name> {#sec-concept-<concept-id>}`.
+3. Register the file under the *Concept Library* part in `_quarto.yml`.
+4. Link to it from anywhere in the book with `@sec-concept-<concept-id>`.
+
+## Concepts
+
+*No concepts yet.*
