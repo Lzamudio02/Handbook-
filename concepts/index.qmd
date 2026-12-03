@@ -13,4 +13,4 @@ The Concept Library contains one file per concept. Each concept is explained onc
 
 ## Concepts
 
-*No concepts yet.*
+- @sec-concept-malate-aspartate-shuttle — transport of reducing equivalents across the inner mitochondrial membrane, and a cytosolic source of aspartate · draft

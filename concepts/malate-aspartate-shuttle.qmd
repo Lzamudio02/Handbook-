@@ -1,0 +1,139 @@
+# Malate–aspartate shuttle {#sec-concept-malate-aspartate-shuttle}
+
+**Also known as:** MAS · **Status:** draft, written from own understanding; citations pending · **Last updated:** 2026-12-03
+
+## Definition
+
+The malate–aspartate shuttle is a cyclic system of two enzyme pairs and two membrane transporters that moves reducing equivalents — not NADH itself — from the cytosol into the mitochondrial matrix across the inner mitochondrial membrane.
+
+![Schematic of the malate–aspartate pathway](../figures/malate-aspartate-shuttle.png){#fig-mas width=85%}
+
+## First principles
+
+Glycolysis converts glucose into pyruvate in the cytosol. Part of the free energy released is captured as ATP, and part is captured as cytosolic NADH. For that second fraction to be used, the electrons carried by NADH must reach the respiratory chain, which sits in the inner mitochondrial membrane and feeds oxidative phosphorylation.
+
+The fundamental problem is that the inner mitochondrial membrane is impermeable to NADH. The constraint is therefore topological rather than chemical: the electrons must be moved without moving the molecule that carries them. That is exactly what the malate–aspartate shuttle does.
+
+Malate dehydrogenase exists as two isoforms, MDH1 in the cytosol and MDH2 in the mitochondrial matrix. They are distinct gene products, differing in structure and in the direction in which they operate *in vivo*, but both catalyse the same reversible reaction: the oxidation of malate to oxaloacetate, using NAD^+^ as cofactor.
+
+The second enzyme pair is aspartate aminotransferase, again present as a cytosolic isoform, GOT1, and a matrix isoform, GOT2. Both interconvert oxaloacetate and aspartate by transferring an amino group to or from the glutamate/2-oxoglutarate pair. Their role in the shuttle is not redox chemistry at all: they exist to convert oxaloacetate, which has no dedicated carrier in the inner membrane, into aspartate, which does.
+
+### Why two carriers are needed, and why they are not equivalent
+
+Two metabolites must cross the inner membrane in each turn of the cycle, and each uses a dedicated carrier of the SLC25 family. Both are antiporters: they move one metabolite in only by moving another out.
+
+**SLC25A11**, the 2-oxoglutarate/malate carrier (OGC), exchanges cytosolic malate for matrix 2-oxoglutarate. Both species are dicarboxylate dianions, so the exchange is **electroneutral**: no net charge crosses the membrane, the membrane potential does no work on it, and the carrier operates close to equilibrium. Its direction is set purely by the concentration ratios on either side, and it will reverse if those ratios reverse.
+
+**SLC25A12** (aralar1, AGC1) and **SLC25A13** (citrin, AGC2) are the aspartate/glutamate carriers. They export matrix aspartate in exchange for cytosolic glutamate **together with one proton**. Counting charge entering the matrix: glutamate$^-$ contributes $-1$, the co-transported proton $+1$, and the loss of aspartate$^-$ a further $+1$. The net transfer is therefore $+1$ charge into the matrix, which makes this carrier **electrogenic**. The two isoforms differ in tissue distribution rather than in mechanism, and both carry calcium-binding EF-hand domains on the intermembrane-space side, so their activity responds to cytosolic calcium. **[MY-INFERENCE]**
+
+This asymmetry is the whole point. One carrier is passive bookkeeping; the other is where the proton-motive force enters the cycle and fixes its direction.
+
+## Mathematical description
+
+### Balance of one turn
+
+Writing out one complete turn, with subscripts c and m for cytosol and matrix:
+
+$$
+\begin{aligned}
+\text{(MDH1, c)}\quad & \mathrm{OAA} + \mathrm{NADH} + \mathrm{H}^{+} \rightarrow \mathrm{malate} + \mathrm{NAD}^{+}\\
+\text{(SLC25A11)}\quad & \mathrm{malate_c} + \text{2-OG}_m \rightarrow \mathrm{malate_m} + \text{2-OG}_c\\
+\text{(MDH2, m)}\quad & \mathrm{malate} + \mathrm{NAD}^{+} \rightarrow \mathrm{OAA} + \mathrm{NADH} + \mathrm{H}^{+}\\
+\text{(GOT2, m)}\quad & \mathrm{OAA} + \mathrm{glutamate} \rightarrow \mathrm{aspartate} + \text{2-OG}\\
+\text{(SLC25A12/13)}\quad & \mathrm{aspartate_m} + \mathrm{glutamate_c} + \mathrm{H}^{+}_{c} \rightarrow \mathrm{aspartate_c} + \mathrm{glutamate_m} + \mathrm{H}^{+}_{m}\\
+\text{(GOT1, c)}\quad & \mathrm{aspartate} + \text{2-OG} \rightarrow \mathrm{OAA} + \mathrm{glutamate}
+\end{aligned}
+$$ {#eq-mas-steps}
+
+Every carbon-containing species appears once as a product and once as a reactant, on the same side of the membrane, and cancels. What survives is:
+
+$$
+\mathrm{NADH_c} + \mathrm{NAD^+_m} + \mathrm{H^+_c} \;\longrightarrow\; \mathrm{NAD^+_c} + \mathrm{NADH_m} + \mathrm{H^+_m}
+$$ {#eq-mas-net}
+
+Nothing is synthesised and nothing is consumed. The only net changes are a pair of electrons transferred from the cytosolic to the mitochondrial NAD pool, and one proton moved inward. The four intermediates — malate, oxaloacetate, aspartate and glutamate — are catalytic: they are the vehicle, not the cargo. **[MY-INFERENCE]**
+
+This cancellation is the formal statement of what @eq-mas-net means physically, and it is worth deriving rather than accepting: it is the only way to see that the shuttle is a cycle and not a pathway.
+
+### Directionality
+
+@eq-mas-steps contains no irreversible chemistry. Every enzymatic step is a reversible dehydrogenation or transamination, and SLC25A11 is an electroneutral exchange. Nothing in the chemistry alone selects a direction.
+
+The direction comes from the electrogenic step. For the aspartate/glutamate carrier, with $z = +1$ charge transferred into the matrix:
+
+$$
+\Delta G_{\mathrm{AGC}} = RT \ln \!\left( \frac{[\mathrm{Asp}]_c\,[\mathrm{Glu}]_m\,[\mathrm{H}^+]_m}{[\mathrm{Asp}]_m\,[\mathrm{Glu}]_c\,[\mathrm{H}^+]_c} \right) + zF\,\Delta\psi
+$$ {#eq-mas-agc}
+
+where:
+
+- $R$ is the gas constant, $8.314\ \mathrm{J\,mol^{-1}\,K^{-1}}$;
+- $T$ is absolute temperature (K), $\approx 310\ \mathrm{K}$ in mammalian cells;
+- $F$ is the Faraday constant, $96{,}485\ \mathrm{C\,mol^{-1}}$;
+- $z = +1$ is the net charge transferred into the matrix (dimensionless);
+- $\Delta\psi = \psi_m - \psi_c$ is the membrane potential across the inner membrane (V), negative inside, typically $-0.15$ to $-0.18\ \mathrm{V}$;
+- concentrations are in the same units on both sides, so the logarithm is dimensionless.
+
+**Assumptions and validity range:** each compartment is treated as well mixed and at a single uniform concentration; activities are approximated by concentrations; the carrier is assumed to be at or near its thermodynamic limit rather than kinetically throttled. The expression gives the *driving force*, not the flux — a strongly negative $\Delta G$ does not by itself mean the shuttle is fast.
+
+**Limiting case:** set $\Delta\psi = 0$. The electrical term vanishes, @eq-mas-agc reduces to a concentration ratio, and the carrier becomes freely reversible like SLC25A11. The cycle then has no preferred direction at all. A mitochondrion that has lost its membrane potential cannot run the shuttle — which is a sanity check with an experimental counterpart, since uncouplers collapse $\Delta\psi$. **[MY-INFERENCE]**
+
+**Order of magnitude:** at $\Delta\psi = -0.16\ \mathrm{V}$, the electrical term is $zF\Delta\psi \approx -15\ \mathrm{kJ\,mol^{-1}}$. With $RT \approx 2.6\ \mathrm{kJ\,mol^{-1}}$ at 310 K, this term alone can hold the concentration ratio about $e^{15/2.6} \approx 400$-fold away from chemical equilibrium while still running forward. The shuttle is therefore effectively irreversible under normal conditions, not because of its chemistry but because it is coupled to the proton-motive force. **[MY-INFERENCE]**
+
+## Components and stoichiometry
+
+| Component | Compartment | Role in one turn |
+|---|---|---|
+| MDH1 | cytosol | OAA + NADH + H$^+$ → malate + NAD$^+$ (oxidises cytosolic NADH) |
+| SLC25A11 (OGC) | inner membrane | malate$_c$ / 2-oxoglutarate$_m$ antiport; electroneutral |
+| MDH2 | matrix | malate + NAD$^+$ → OAA + NADH + H$^+$ (regenerates matrix NADH) |
+| GOT2 | matrix | OAA + glutamate → aspartate + 2-oxoglutarate |
+| SLC25A12 / SLC25A13 (AGC1 / AGC2) | inner membrane | aspartate$_m$ / (glutamate + H$^+$)$_c$ antiport; electrogenic, Ca$^{2+}$-regulated |
+| GOT1 | cytosol | aspartate + 2-oxoglutarate → OAA + glutamate (closes the cycle) |
+
+## Biological and experimental relevance
+
+**The shuttle is a source of cytosolic aspartate.** Each turn exports one aspartate from the matrix into the cytosol. In a closed cycle that aspartate is immediately consumed by GOT1, but aspartate withdrawn for biosynthesis — protein synthesis, nucleotide synthesis — leaves the cycle, so the net flux through SLC25A12/13 sets the supply of cytosolic aspartate. For a project measuring cytosolic aspartate, the shuttle is not background biochemistry: it is one of the processes that determines the analyte. **[MY-INFERENCE]**
+
+**Aspartate is compartmentalised, and the shuttle is why.** Aspartate is produced by GOT2 in the matrix and reaches the cytosol only through a regulated, electrogenic carrier. There is no reason for the two pools to be equal, and every reason for them to differ. This is the argument that motivates a genetically encoded cytosolic sensor rather than whole-cell metabolomics, and it is the central claim of @sec-paper-hellweg2024.
+
+**A calcium link worth testing.** The aspartate/glutamate carriers are activated by cytosolic calcium through their EF-hand domains. In @sec-paper-hellweg2024 (Fig. 5), thapsigargin, which releases calcium from the endoplasmic reticulum, raised cytosolic aspartate by about 27%, and this increase was abolished by aminooxyacetate, a transaminase inhibitor. Calcium-dependent activation of SLC25A12/13, with GOT2 supplying the exported aspartate, is a mechanism consistent with both observations. Whether the authors make this attribution themselves must be checked before the claim is repeated. **[HYPOTHESIS]**
+
+**Whole-cell metabolomics cannot see any of this.** In the same figure, mass spectrometry of whole-cell extracts showed no change while the cytosolic sensor did. Both measurements can be correct simultaneously: a redistribution between compartments changes the cytosolic concentration without changing the total. **[MY-INFERENCE]**
+
+## How it is measured
+
+- **Whole-cell metabolomics (LC-MS).** Gives absolute amounts with good chemical specificity, but destroys the cell and therefore averages over compartments. It cannot resolve a matrix–cytosol redistribution.
+- **Isotope tracing.** Labelled glucose or glutamine followed into malate, aspartate and glutamate reports on flux rather than on standing concentration. Still compartment-blind unless combined with fractionation.
+- **Genetically encoded sensors.** Targeting a sensor to a compartment converts a concentration into a fluorescence signal in intact cells, with time resolution. This is the approach of @sec-paper-hellweg2024. Redox-pair sensors for cytosolic and mitochondrial NAD$^+$/NADH exist and address the other end of the same cycle. **[UNVERIFIED]**
+- **Pharmacological dissection.** Aminooxyacetate inhibits transaminases and therefore blocks GOT1/GOT2; uncouplers collapse $\Delta\psi$ and should disable the electrogenic carrier. Both are blunt: aminooxyacetate inhibits transaminases generally, not only the two in this cycle.
+
+## Common misconceptions and pitfalls
+
+- **"The shuttle transports NADH."** It does not. NADH never crosses the membrane; only the pair of electrons it carries ends up on a different NAD$^+$ molecule.
+- **"MDH2 is in the intermembrane space."** It is in the matrix. The error is self-correcting if the mechanism is taken seriously: the outer membrane is permeable to small metabolites through porins, so the intermembrane space is chemically close to the cytosol. An enzyme placed there would return the electrons to the side they came from. **[MY-INFERENCE]**
+- **"The shuttle produces aspartate."** As a closed cycle it produces nothing. It becomes a net aspartate source only when aspartate is withdrawn downstream, which is a statement about the rest of metabolism, not about the shuttle. **[MY-INFERENCE]**
+- **Confusing it with the glycerol-3-phosphate shuttle.** That is a separate route for the same problem, delivering electrons to a different acceptor and with a different energetic yield. The two are not interchangeable.
+- **Reading the direction off a textbook diagram.** The arrows are conventional. Direction is a thermodynamic result, from @eq-mas-agc, and it depends on $\Delta\psi$.
+
+## Related concepts
+
+Not yet written; to be linked once the entries exist.
+
+- Compartmentalisation of metabolites and why whole-cell concentrations mislead.
+- Proton-motive force and the energetics of the inner mitochondrial membrane.
+- NAD$^+$/NADH redox ratio as a thermodynamic variable.
+- Genetically encoded sensors for metabolites.
+
+## Key references
+
+None yet. This entry is written from my own understanding; sources are to be added.
+
+## Items to verify
+
+- Every statement in this entry is written from my own understanding and has no citation yet. Each must be checked against a textbook or review before the status changes from draft. **[UNVERIFIED]**
+- The content of @fig-mas is AI-generated and has not been checked against a primary source. In particular, the direction of every arrow and the compartment assignment of every enzyme should be compared against @eq-mas-steps. **[UNVERIFIED]**
+- Typical physiological values for $\Delta\psi$ across the inner mitochondrial membrane, and the matrix/cytosol pH difference, are quoted here from memory. **[UNVERIFIED]**
+- Whether SLC25A12 and SLC25A13 differ in anything beyond tissue distribution and calcium affinity. **[UNVERIFIED]**
+- Whether the thapsigargin result in @sec-paper-hellweg2024 is attributed by the authors to calcium activation of the aspartate/glutamate carrier, or whether that attribution is mine. **[UNVERIFIED]**
+- Whether cytosolic and mitochondrial NAD$^+$/NADH sensors have been used together with an aspartate sensor in the same cells. **[UNVERIFIED]**
