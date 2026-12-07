@@ -1,14 +1,6 @@
-# PhD Research Handbook — Protein Engineering & Biosensors
+# Research Handbook — Protein Engineering & Biosensors
 
-A digital scientific book built with [Quarto Books](https://quarto.org/docs/books/), documenting concepts, methods and literature for doctoral research on protein engineering and genetically encoded fluorescent biosensors.
-
-This handbook is intended for **non-confidential scientific education**. It must not contain unpublished laboratory results, internal protocols or confidential sequences.
-
-## Requirements
-
-- [Quarto](https://quarto.org) (developed with 1.11.9)
-- Python 3 with `jupyter`, `nbformat` and `ipykernel` (see `requirements.txt`)
-- R is optional and currently **not executed** (see the Conventions appendix)
+A digital scientific book built with [Quarto Books](https://quarto.org/docs/books/), documenting concepts, methods and literature for research on protein engineering and genetically encoded fluorescent biosensors.
 
 ## Rendering
 
