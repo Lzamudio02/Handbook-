@@ -13,4 +13,5 @@ The Concept Library contains one file per concept. Each concept is explained onc
 
 ## Concepts
 
+- @sec-concept-golden-gate-cloning — one-pot modular DNA assembly with Type IIS enzymes; the cloning chemistry underneath oligo-pool libraries · draft
 - @sec-concept-malate-aspartate-shuttle — transport of reducing equivalents across the inner mitochondrial membrane, and a cytosolic source of aspartate · draft

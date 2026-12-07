@@ -21,7 +21,9 @@ Papers that form the foundation of the research project. These are read as deep 
 | Paper | Topic | Why it is foundational |
 |---|---|---|
 | @sec-paper-hellweg2024 — [@hellweg2024] | AspSnFR, an aspartate biosensor | Complete, validated pipeline for engineering a genetically encoded fluorescent biosensor by deep mutational scanning, mammalian cell-surface display, FACS and NGS. |
+| @sec-paper-macdonald2023 — [@macdonald2023] | DIMPLE, programmable mutagenesis libraries | The library construction method this project uses. Defines how the variant library is designed, synthesised as an oligo pool and assembled. |
 
 ## All paper notes
 
 - @sec-paper-hellweg2024 — AspSnFR [@hellweg2024] · deep analysis
+- @sec-paper-macdonald2023 — DIMPLE [@macdonald2023] · empty

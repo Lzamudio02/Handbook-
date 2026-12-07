@@ -1,0 +1,102 @@
+# DIMPLE: programmable indel and missense libraries {#sec-paper-macdonald2023}
+
+**Reference:** [@macdonald2023] · DOI [10.1186/s13059-023-02880-6](https://doi.org/10.1186/s13059-023-02880-6) · open access (CC BY 4.0)
+
+**Status:** empty — to be written · **Core paper** · **Date:** 2026-12-07
+
+<!--
+NOTA (bórrala cuando empieces):
+Etiquetas de afirmación — cada una necesita su localización en el artículo
+(figura, tabla, sección o material suplementario):
+  **[EVIDENCE]**        resultado medido que reporta el artículo
+  **[INTERPRETATION]**  conclusión de los autores
+  **[HYPOTHESIS]**      explicación propuesta, no comprobada
+  **[MY-INFERENCE]**    razonamiento tuyo, no está en el artículo
+  **[UNVERIFIED]**      pendiente de comprobar
+
+Este artículo es CC BY 4.0, así que sí se pueden reutilizar sus figuras
+citando la fuente. Aun así, describirlas suele enseñar más que copiarlas.
+-->
+
+## Summary
+
+## Background and motivation
+
+<!-- Qué hueco llena. El artículo lo dice en Background: los indels son
+     ~1/3 de las variantes que causan enfermedad, pero quedan fuera de casi
+     todos los mutational scans por razones técnicas. -->
+
+## Research question and hypothesis
+
+- **Question:**
+- **Authors' stated objectives:**
+
+## How the method works
+
+<!-- Esta es la sección que de verdad te hace falta para el trabajo de
+     librería, y no está en la plantilla estándar. Reconstruye el pipeline
+     de principio a fin: qué entra, qué sale, y qué hace cada paso.
+     Enlaza a @sec-concept-golden-gate-cloning en vez de volver a explicar
+     la química de ensamblaje. -->
+
+### The computational side
+
+### The molecular side
+
+## Experimental design
+
+| Element | Description | Location |
+|---|---|---|
+| System / construct |  |  |
+| Independent variable(s) |  |  |
+| Readout(s) and units |  |  |
+| Controls (positive / negative) |  |  |
+| Replicates (biological / technical) |  |  |
+| Statistical analysis |  |  |
+
+## Results
+
+### Figure X: SHORT DESCRIPTION
+
+- What was measured: **[EVIDENCE]** (Fig. X)
+- What the authors conclude: **[INTERPRETATION]** (Section Y)
+- Whether the evidence supports the conclusion: **[MY-INFERENCE]**
+
+## Quantitative analysis
+
+<!-- Candidatos: el coeficiente de Gini como medida de desigualdad en la
+     representación de variantes; el cálculo de cuántas variantes caben por
+     oligo; el coste por variante. -->
+
+## Claim ledger
+
+| Claim | Tag | Location in article | Comment |
+|---|---|---|---|
+|  |  |  |  |
+
+## Limitations
+
+- Stated by the authors:
+- Identified by me:
+
+## Reproducibility
+
+- Data availability:
+- Code availability:
+- Materials availability:
+- Sufficient methodological detail to reproduce: yes / partly / no.
+
+## Relevance to my research
+
+<!-- Aquí es donde esta nota se gana su sitio. No es un paper que leas por
+     interés: es el método que tienes que ejecutar. Apunta lo que necesitas
+     decidir o preguntar, no solo lo que el artículo dice. -->
+
+## Links
+
+- Concepts: @sec-concept-golden-gate-cloning
+- Related papers: @sec-paper-hellweg2024
+
+## Items to verify
+
+- Nothing written yet. **[UNVERIFIED]**

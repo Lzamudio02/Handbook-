@@ -1,0 +1,167 @@
+# Golden Gate cloning {#sec-concept-golden-gate-cloning}
+
+**Also known as:** Golden Gate assembly, one-pot Type IIS assembly · **Status:** draft · **Last updated:** 2026-12-07
+
+## Definition
+
+Golden Gate cloning joins several DNA fragments in a chosen order, inside one tube, in one reaction. It uses two enzymes: a restriction enzyme that cuts DNA, and a DNA ligase that joins it [@engler2008].
+
+Its value is that the designer decides *which fragment connects to which*. That makes genes, plasmids and variant libraries something that can be assembled modularly rather than one construct at a time.
+
+## Why this method exists
+
+The problem it solves is ordering. Suppose you have four pieces of DNA and want them joined as A–B–C–D, each in the right orientation. Classical restriction cloning gives you very little control over that, for a reason that lies in the chemistry rather than in the technique. Golden Gate removes the constraint.
+
+## What you need to know first
+
+Three ideas carry the rest of the entry.
+
+**Restriction enzyme.** A protein that finds a particular short DNA sequence and cuts the double helix.
+
+**Recognition site.** The specific sequence it looks for. EcoRI recognises `GAATTC`; BsaI recognises `GGTCTC`.
+
+**Overhang, or sticky end.** When an enzyme cuts the two strands at *different* positions, the ends are left with a few unpaired bases sticking out. Two overhangs whose bases are complementary will pair with each other spontaneously.
+
+Pairing holds the fragments together, but only by hydrogen bonds. **DNA ligase** then forms the phosphodiester bonds in the sugar–phosphate backbone, making the join covalent and permanent.
+
+## How it works
+
+### 1. Why ordinary restriction enzymes cannot order fragments
+
+EcoRI recognises `GAATTC` and cuts *inside* that sequence, leaving a four-base overhang, `AATT`.
+
+Because the cut falls inside the recognition sequence, **every fragment EcoRI produces carries the same overhang**. Identical ends cannot encode position: any fragment pairs with any other, in either orientation. Ligation also rebuilds `GAATTC`, so the product remains a substrate for the enzyme.
+
+### 2. What Type IIS enzymes change
+
+Golden Gate uses **Type IIS** enzymes, which recognise one sequence but cut *outside* it, at a fixed distance.
+
+| Enzyme | Recognition sequence | Overhang |
+|---|---|---|
+| BsaI | `GGTCTC` | 4 nt |
+| BsmBI | `CGTCTC` | 4 nt |
+
+The consequence is the single idea the whole method rests on:
+
+> **The recognition sequence and the overhang are different pieces of DNA.**
+
+BsaI always looks for `GGTCTC`. But the four bases that end up in the overhang are whatever sits downstream of it — and the designer chooses those freely, without touching the recognition site.
+
+An analogy that holds: the enzyme is a pair of scissors that looks for a red sticker and cuts one centimetre to its right. The sticker says *where* to cut. What the cut edge looks like depends on what you put one centimetre to the right.
+
+### 3. Designing an assembly
+
+To join fragments A, B and C into a plasmid, give each junction its own overhang:
+
+- A's right end and B's left end share overhang 1.
+- B's right end and C's left end share overhang 2.
+- A's left end and C's right end match the two ends of the destination plasmid.
+
+Fragments pair only where overhangs are complementary, so the overhangs *are* the assembly instructions. Four bases give $4^4 = 256$ possible overhangs, though they cannot all be used together — see **Limitations**.
+
+### 4. Why it can all happen in one tube
+
+The recognition sites are placed on the parts that get discarded, outside the fragment that ends up in the product. So once two fragments are correctly joined, **the junction contains no recognition site** and the enzyme cannot cut there again. Anything that still carries a site — uncut starting material, a plasmid that resealed on itself — gets cut again.
+
+Digestion and ligation therefore run at the same time, with temperature cycling between the two optima, and the desired product accumulates over the course of the reaction [@engler2008].
+
+The selectivity is real but not perfect. Incorrect assemblies can also lose their recognition sites, which is why they are not corrected by further cycling. See **Limitations**.
+
+## Reaction components
+
+| Component | Function |
+|---|---|
+| DNA inserts | the fragments to be joined |
+| Destination plasmid | the backbone that receives them |
+| Type IIS enzyme (BsaI, BsmBI) | generates the designed overhangs |
+| T4 DNA ligase | forms the covalent bonds between fragments |
+| ATP | energy source for the ligase |
+| Mg$^{2+}$ | cofactor required by both the restriction enzyme and the ligase |
+
+## Application in biosensor engineering
+
+A genetically encoded fluorescent biosensor is built from parts: a ligand-binding domain, a fluorescent protein, and the linkers between them. Each part can be varied independently to ask how it affects performance.
+
+Golden Gate lets those variants be combined systematically. For $n$ modular positions with $k_i$ variants at position $i$, the number of distinct constructs is
+
+$$
+N = \prod_{i=1}^{n} k_i
+$$ {#eq-golden-gate-diversity}
+
+where:
+
+- $N$ is the number of distinct constructs (dimensionless);
+- $k_i$ is the number of variants available at position $i$ (dimensionless);
+- $n$ is the number of modular positions.
+
+**Illustrative example.** With 16 variants of linker 1, 23 of linker 2 and 3 fluorescent proteins, $16 \times 23 \times 3 = 1{,}104$ constructs are possible. The numbers are invented; the arithmetic is the point.
+
+@eq-golden-gate-diversity counts the designed combinations. What a real library contains is smaller and uneven, because assembly efficiency differs between overhangs and transformation samples the pool. The equation is a design target, not a measurement.
+
+Golden Gate is also the assembly chemistry underneath oligo-pool mutagenesis. DIMPLE synthesises mutated sub-regions as an oligo pool and stitches each one into the invariant backbone by BsaI-mediated Golden Gate, which turns a library of thousands of designed variants into a single cloning reaction [@macdonald2023]. The library is then screened, typically by FACS; see @sec-paper-hellweg2024 for a worked example.
+
+## Limitations
+
+### Internal recognition sites
+
+The enzyme cannot tell a recognition site the designer placed from one that occurs naturally inside the gene. **An internal BsaI site will be cut during the reaction, fragmenting the sequence being assembled.**
+
+Two solutions:
+
+1. **Domestication.** Remove internal sites by synonymous codon changes — altering the DNA without altering the protein. DIMPLE does this before library construction [@macdonald2023]. **[EVIDENCE]**
+2. **Change enzyme.** If the sequence has BsaI sites but no BsmBI sites, use BsmBI.
+
+For a biosensor scaffold assembled from parts of different origin, the chance of at least one internal site is not small, and it has to be checked for each scaffold separately. **[MY-INFERENCE]**
+
+### Overhang fidelity
+
+Not all 256 overhangs work together. Palindromic overhangs pair with themselves, and some pairs mis-ligate at appreciable rates. A usable set must be chosen for mutual orthogonality rather than at random.
+
+This matters more than it first appears, because **a mis-ligated junction also lacks a recognition site** and is therefore just as permanent as a correct one. Incorrect products are not removed by further cycling — they accumulate alongside the right one. Assembly fidelity is set at the design stage, not rescued by the reaction. **[MY-INFERENCE]**
+
+## Advanced note: kinetic accumulation
+
+Golden Gate can be read as a reaction network in which DNA molecules are repeatedly cut and rejoined. Any molecule that still carries a recognition site re-enters the cycle; any molecule that has lost one leaves it permanently.
+
+The desired product therefore accumulates because it stops being a substrate, not because equilibrium favours it. This is kinetic trapping, not thermodynamic drive — which is why running more cycles raises yield instead of degrading it.
+
+The trap is not selective for correctness, only for absence of the recognition site. Incorrect assemblies are trapped on exactly the same terms. **[MY-INFERENCE]**
+
+## Common misconceptions
+
+- **"Type IIS enzymes cut at a specific sequence."** They *recognise* a specific sequence and cut at a fixed *distance* from it. That separation is the basis of the whole method.
+- **"The reaction corrects its own mistakes."** It does not. Correct and incorrect junctions are both immune to further cutting.
+- **"Golden Gate always leaves a scar."** The four overhang bases are always present in the product, but they can be chosen to *be* sequence you wanted — inside a linker, or at a synonymous codon position. Assembly is then scarless in the sense that nothing extra is added.
+- **"Theoretical diversity is library size."** @eq-golden-gate-diversity is an upper bound; the measured quantity is how many variants were actually recovered, and how evenly.
+
+## Key takeaways
+
+1. Type IIS enzymes recognise one sequence and cut at a different place, so the overhang is a free design choice.
+2. Designed overhangs determine which fragments join, and in what order.
+3. Ligase makes the join covalent.
+4. Correct junctions contain no recognition site, so they stop being cut and accumulate — a kinetic trap, not a thermodynamic one.
+5. The trap does not distinguish right from wrong assemblies, so fidelity depends on overhang design.
+6. Internal recognition sites must be removed, or a different enzyme chosen.
+
+## Related concepts
+
+Not yet written; to be linked once the entries exist.
+
+- Deep mutational scanning and oligo-pool library design.
+- DIMPLE.
+- FACS as a selection step.
+- Gibson assembly.
+- Library coverage and representation.
+
+## Key references
+
+- [@engler2008]: the original one-pot, one-step method. The paper to cite for Golden Gate itself.
+- [@engler2009]: Golden Gate Shuffling — the extension to modular, combinatorial assembly, which is the form relevant to libraries.
+- [@macdonald2023]: DIMPLE; a current application of BsaI-mediated Golden Gate to oligo-pool mutagenesis.
+
+## Items to verify
+
+- This entry was drafted from an AI-generated summary and revised against a second AI critique. The three DOIs were checked against the DOI resolver and are correct. **The explanatory text has not been checked against the primary papers.** **[UNVERIFIED]**
+- The cut positions of BsaI and BsmBI (1 nt / 5 nt downstream) are quoted from memory. A second source reports that the NEB datasheet confirms them, but that confirmation has not been checked here. Verify directly against the supplier's datasheet. **[UNVERIFIED]**
+- Whether [@engler2008] or [@engler2009] is the correct primary citation for the combinatorial library use described here. **[UNVERIFIED]**
+- The claim that incorrect assemblies are equally resistant to re-cutting follows from where the recognition sites sit, but has not been checked against a source that states it. **[UNVERIFIED]**

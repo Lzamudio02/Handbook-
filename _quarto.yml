@@ -56,12 +56,14 @@ book:
     - part: "Concept Library"
       chapters:
         - concepts/index.qmd
+        - concepts/golden-gate-cloning.qmd
         - concepts/malate-aspartate-shuttle.qmd
 
     - part: "Paper Notes"
       chapters:
         - papers/index.qmd
         - papers/hellweg2024.qmd
+        - papers/macdonald2023.qmd
 
     - references.qmd
 
